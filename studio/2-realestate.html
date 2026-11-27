@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Sa Bàn Kiến Trúc Giấy & Gỗ Balsa — Bất Động Sản 3D</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #dcd7cc; }
+  .zone-toggle { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed rgba(100,82,56,0.25); font-size: 12px; font-weight: 600; }
+  .zone-toggle:last-child { border-bottom: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel hud-card">
+    <span class="tag teal">Bất Động Sản • Giấy Ivory & Gỗ Balsa</span>
+    <h1>Sa Bàn Vịnh An Nhiên</h1>
+    <p>Mô hình kiến trúc giấy trắng & gỗ balsa tương tác trực tiếp trên web. Kéo thanh mặt trời để xem hướng nắng và bóng đổ thực theo từng giờ.</p>
+    <div class="field">
+      <label><span>Góc nắng mặt trời</span><span id="sunLbl">09:30 (Nắng sáng)</span></label>
+      <input type="range" id="sunSlider" min="6" max="20" step="0.25" value="9.5">
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Mật độ xây dựng</div><div class="v">24%</div></div>
+      <div class="stat"><div class="k">Phân khu bật</div><div class="v hot" id="zoneCount">4 / 4</div></div>
+    </div>
+  </div>
+
+  <div class="panel hud-right">
+    <h2>Bật / Gấp Phân Khu 3D</h2>
+    <p>Mỗi phân khu tự gập phẳng xuống mặt sa bàn hoặc bật dựng lên theo bản lề giấy.</p>
+    <div class="zone-toggle"><span>Biệt thự hướng vịnh (6 căn)</span><button class="btn active" data-zone="villas">Đang mở</button></div>
+    <div class="zone-toggle"><span>Clubhouse & Hồ bơi tràn</span><button class="btn active" data-zone="club">Đang mở</button></div>
+    <div class="zone-toggle"><span>Công viên cây giấy trắng</span><button class="btn active" data-zone="park">Đang mở</button></div>
+    <div class="zone-toggle"><span>Bến du thuyền gỗ Balsa</span><button class="btn active" data-zone="marina">Đang mở</button></div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-cam="0">Toàn cảnh Masterplan</button>
+    <button class="btn" data-cam="1">Khu Biệt Thự</button>
+    <button class="btn" data-cam="2">Clubhouse & Hồ Bơi</button>
+    <button class="btn" data-cam="3">Bến Du Thuyền</button>
+    <button class="btn accent" id="btnFoldAll">Gấp / Mở Sa Bàn</button>
+  </div>
+
+  <script type="module" src="./2-realestate.js"></script>
+</body>
+</html>

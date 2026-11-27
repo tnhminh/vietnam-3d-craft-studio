@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Phòng Thí Nghiệm STEM — Biến Đổi Khí Hậu (Vải Nỉ 3D)</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #b8ceb0; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag teal">STEM & Môi Trường • Vải Nỉ Thủ Công</span>
+    <h1>Mô Phỏng Biến Đổi Khí Hậu</h1>
+    <p>Kéo thanh nhiệt độ để trực tiếp quan sát băng tan trên đỉnh núi vải nỉ, nước biển dâng ngập đồng bằng và tác dụng chắn sóng của rừng ngập mặn.</p>
+    <div class="field">
+      <label><span>Mức tăng nhiệt độ toàn cầu</span><span id="tempLbl">+0.5°C (An toàn)</span></label>
+      <input type="range" id="tempSlider" min="0" max="4" step="0.1" value="0.5">
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Nước biển dâng</div><div class="v hot" id="seaVal">+15 cm</div></div>
+      <div class="stat"><div class="k">Băng còn lại</div><div class="v" id="iceVal">88%</div></div>
+      <div class="stat"><div class="k">Đồng bằng an toàn</div><div class="v" id="landVal">95%</div></div>
+      <div class="stat"><div class="k">Rừng ngập mặn</div><div class="v" id="mangVal">Chưa trồng</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn" id="btnMangrove">Trồng rừng ngập mặn chắn sóng</button>
+    <button class="btn active" id="btnRain">Vòng tuần hoàn mưa: Bật</button>
+    <button class="btn accent" id="btnResetLab">Đặt lại +0.0°C</button>
+  </div>
+
+  <script type="module" src="./3-stem.js"></script>
+</body>
+</html>

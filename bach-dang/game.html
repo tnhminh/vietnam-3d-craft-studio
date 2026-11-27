@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bạch Đằng 938 — Mini-Game Cắm Cọc & Nhử Địch</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --linen: #f5ecdc;
+    --indigo: #1f3e4d;
+    --lacquer: #c03326;
+    --gold: #dfa940;
+    --ink: #2c2017;
+    --muted: #62503e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #c5b69b;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    color: var(--ink);
+    user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+  /* Mode Switcher Top Center */
+  .mode-nav {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+    display: flex; gap: 6px; padding: 5px 7px;
+    background: rgba(246, 238, 222, 0.92);
+    border: 1.5px solid rgba(110, 82, 54, 0.4);
+    border-radius: 99px;
+    box-shadow: 0 6px 20px rgba(30, 22, 14, 0.2);
+    backdrop-filter: blur(6px);
+  }
+  .mode-nav a {
+    text-decoration: none; font-size: 12px; font-weight: 600; color: var(--ink);
+    padding: 6px 13px; border-radius: 99px; transition: all 0.16s ease; white-space: nowrap;
+  }
+  .mode-nav a:hover { background: rgba(31, 62, 77, 0.1); }
+  .mode-nav a.active { background: var(--indigo); color: #fff6e6; }
+
+  .cloth-box {
+    background:
+      repeating-linear-gradient(0deg, rgba(90,64,38,0.03) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(90deg, rgba(90,64,38,0.03) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, rgba(248,240,226,0.94), rgba(235,221,196,0.92));
+    border: 1.5px solid rgba(110, 82, 54, 0.42);
+    border-radius: 12px;
+    box-shadow: 0 8px 26px rgba(28, 20, 12, 0.25);
+    position: relative;
+    backdrop-filter: blur(5px);
+  }
+  .cloth-box::after {
+    content: ""; position: absolute; inset: 5px;
+    border: 1.5px dashed rgba(154, 118, 78, 0.55); border-radius: 8px; pointer-events: none;
+  }
+
+  /* Left HUD Panel */
+  .hud-left {
+    position: fixed; top: 14px; left: 16px; z-index: 30;
+    width: 310px; padding: 14px 17px;
+  }
+  .phase-tag {
+    display: inline-block; background: var(--lacquer); color: #fff7e6;
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em;
+    padding: 3px 8px; border-radius: 4px; border: 1px dashed rgba(246, 212, 134, 0.75);
+  }
+  .hud-left h1 {
+    margin: 5px 0 6px; font-family: 'Playfair Display', serif; font-size: 19px; color: var(--indigo);
+  }
+  .hud-left p { margin: 0 0 10px; font-size: 12.4px; line-height: 1.48; color: #3c2e20; }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .stat-cell {
+    background: rgba(31, 62, 77, 0.08);
+    border: 1px dashed rgba(31, 62, 77, 0.35);
+    border-radius: 8px; padding: 7px 9px;
+  }
+  .stat-cell .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .stat-cell .val { font-size: 18px; font-weight: 800; color: var(--indigo); margin-top: 1px; }
+  .stat-cell .val.hot { color: var(--lacquer); }
+
+  /* Tide progress bar in Phase 2 */
+  .tide-meter {
+    margin-top: 10px; display: none;
+  }
+  .tide-meter.show { display: block; }
+  .tide-meter-head {
+    display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--indigo); margin-bottom: 4px;
+  }
+  .tide-bar-bg {
+    height: 9px; background: rgba(31, 62, 77, 0.16); border-radius: 99px; overflow: hidden;
+  }
+  .tide-bar-fill {
+    height: 100%; width: 100%; background: linear-gradient(90deg, var(--indigo), #4c8a9e);
+    transition: width 0.1s linear;
+  }
+
+  /* Bottom Action Dock */
+  .action-dock {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30;
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  }
+  .g-btn {
+    appearance: none; cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 10px 18px; border-radius: 8px;
+    border: 1.5px solid rgba(110, 82, 54, 0.45);
+    background: #fbf4e6; color: var(--ink);
+    transition: all 0.15s ease; white-space: nowrap;
+  }
+  .g-btn:hover:not(:disabled) { transform: translateY(-1px); background: #fffbf2; }
+  .g-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .g-btn.primary {
+    background: var(--indigo); color: #fff6e6; border-color: #142c38;
+  }
+  .g-btn.primary:hover:not(:disabled) { background: #295164; }
+  .g-btn.danger {
+    background: var(--lacquer); color: #fff6e6; border-color: #8c1e15;
+    box-shadow: 0 0 0 0 rgba(192, 51, 38, 0.65);
+    animation: pulse 1.5s infinite;
+  }
+  .g-btn.danger:hover:not(:disabled) { background: #d63b2d; color: #fff6e6; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(192, 51, 38, 0.55); }
+    70% { box-shadow: 0 0 0 12px rgba(192, 51, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(192, 51, 38, 0); }
+  }
+  .hidden { display: none !important; }
+
+  /* Victory / Result Modal */
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(24, 18, 12, 0.42); backdrop-filter: blur(3px);
+  }
+  .result-overlay.open { display: flex; }
+  .result-card {
+    width: min(440px, 92vw); padding: 26px 28px 24px; text-align: center;
+  }
+  .result-rank {
+    display: inline-block; background: var(--lacquer); color: #fff7e6;
+    font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .result-card h2 {
+    margin: 4px 0 8px; font-family: 'Playfair Display', serif; font-size: 26px; color: var(--indigo);
+  }
+  .result-score {
+    font-size: 40px; font-weight: 800; color: var(--lacquer); line-height: 1.1; margin: 6px 0 10px;
+  }
+  .result-card p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.55; color: #3c2e20; }
+  .result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .toast {
+    position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 35;
+    background: rgba(31, 62, 77, 0.92); color: #fff6e6;
+    font-size: 12.5px; font-weight: 600; padding: 7px 16px; border-radius: 99px;
+    border: 1.5px dashed rgba(223, 169, 64, 0.75);
+    pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 780px) {
+    .hud-left { width: calc(100vw - 24px); top: 60px; left: 12px; padding: 11px 14px; }
+    .mode-nav a { font-size: 11px; padding: 5px 9px; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <nav class="mode-nav" aria-label="Chế độ trải nghiệm">
+    <a href="../index.html">← Trang Chủ Studio</a>
+    <a href="./index.html">Tranh 3D Tự Do</a>
+    <a href="./scrollytelling.html">Web Scrollytelling</a>
+    <a href="./game.html" class="active">Mini-Game Chiến Thuật</a>
+  </nav>
+
+  <div class="cloth-box hud-left">
+    <span class="phase-tag" id="phaseTag">Pha 1 / 3 • Triều Rút</span>
+    <h1 id="phaseTitle">Cắm bãi cọc bịt sắt</h1>
+    <p id="phaseDesc">Click trực tiếp lên lòng sông Bạch Đằng để cắm các cụm cọc gỗ bịt sắt chặn đường tiến của thủy quân Nam Hán.</p>
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="lbl" id="stat1Lbl">Cụm cọc còn lại</div>
+        <div class="val" id="stat1Val">10</div>
+      </div>
+      <div class="stat-cell">
+        <div class="lbl" id="stat2Lbl">Tàu địch trong bẫy</div>
+        <div class="val hot" id="stat2Val">0 / 5</div>
+      </div>
+    </div>
+    <div class="tide-meter" id="tideMeter">
+      <div class="tide-meter-head">
+        <span>Thủy triều đang rút dần...</span>
+        <span id="tideTimerTxt">22s</span>
+      </div>
+      <div class="tide-bar-bg"><div class="tide-bar-fill" id="tideBarFill"></div></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="cloth-box action-dock">
+    <button class="g-btn" id="btnAutoPlant">Cắm mẫu nhanh</button>
+    <button class="g-btn primary" id="btnStartLure" disabled>Triều dâng — Bắt đầu nhử địch →</button>
+    <button class="g-btn danger hidden" id="btnAmbush">PHẤT CỜ TỔNG PHẢN CÔNG! (Space)</button>
+    <button class="g-btn primary hidden" id="btnReplayBar">Chơi lại trận mới</button>
+  </div>
+
+  <div class="result-overlay" id="resultOverlay">
+    <div class="cloth-box result-card">
+      <span class="result-rank" id="resRank">Đại Thắng Bạch Đằng</span>
+      <h2 id="resTitle">Thủy quân Nam Hán đại bại!</h2>
+      <div class="result-score" id="resScore">5 / 5</div>
+      <p id="resDesc"></p>
+      <div class="result-actions">
+        <button class="g-btn primary" id="btnReplayModal">Chơi lại trận mới</button>
+        <a href="./scrollytelling.html" class="g-btn" style="text-decoration:none;">Xem Web Scrollytelling</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js?v=2"></script>
+</body>
+</html>

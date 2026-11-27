@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Thủ Công Mỹ Nghệ & Thời Trang — Tách Lớp 3D (Exploded View)</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #dad0c0; }
+  .swatch-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .swatch {
+    flex: 1; padding: 7px 6px; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 700;
+    border: 2px solid transparent; color: #fff8ea; text-align: center;
+  }
+  .swatch.active { border-color: #241b14; box-shadow: 0 3px 10px rgba(0,0,0,0.22); }
+  .layer-list { list-style: none; padding: 0; margin: 6px 0 0; font-size: 11.8px; }
+  .layer-list li { padding: 5px 0; border-bottom: 1px dashed rgba(105,82,56,0.25); display: flex; justify-content: space-between; }
+  .layer-list li:last-child { border-bottom: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag gold">Thương Mại Thủ Công • Lụa & Thổ Cẩm</span>
+    <h1 id="prodTitle">Áo Dài Thổ Cẩm — Chàm Tây Bắc</h1>
+    <p>Kéo thanh tách lớp để khám phá từng công đoạn dệt lụa, nhuộm chàm tự nhiên và khâu đắp thổ cẩm bằng tay trước khi đặt may.</p>
+    <div class="field">
+      <label><span>Tách lớp cấu tạo (Exploded View)</span><span id="expLbl">0% (Hoàn chỉnh)</span></label>
+      <input type="range" id="expSlider" min="0" max="100" step="1" value="0">
+    </div>
+    <div class="swatch-row">
+      <button class="swatch active" data-col="indigo" style="background:#264b5e;">Chàm Tây Bắc</button>
+      <button class="swatch" data-col="lacquer" style="background:#a82d24;">Đỏ Son Huế</button>
+      <button class="swatch" data-col="silk" style="background:#c49238;">Vàng Tơ Hội An</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Giá thủ công</div><div class="v hot">3.850.000₫</div></div>
+      <div class="stat"><div class="k">Thời gian dệt</div><div class="v">18 ngày</div></div>
+    </div>
+  </div>
+
+  <div class="panel hud-right">
+    <h2>5 Lớp Thủ Công Bản Sắc</h2>
+    <ul class="layer-list">
+      <li><span>1. Lớp lót lụa tơ tằm</span><strong>Bảo Lộc</strong></li>
+      <li><span>2. Thân vải dệt nhuộm tay</span><strong>Tự nhiên</strong></li>
+      <li><span>3. Mảng hoa văn thổ cẩm</span><strong>Khâu đắp</strong></li>
+      <li><span>4. Cổ đứng & viền chỉ vàng</span><strong>Thêu tay</strong></li>
+      <li><span>5. Nốt hương sen & hộp giấy dó</span><strong>Đóng gói</strong></li>
+    </ul>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn primary" id="btnExplodeToggle">Tách Lớp Tự Động</button>
+    <button class="btn accent" id="btnBuy">Đặt May Tác Phẩm Này</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./5-craft.js"></script>
+</body>
+</html>

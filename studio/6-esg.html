@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Báo Cáo Thường Niên & ESG 3D — Giấy Mỹ Thuật Tối Giản</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #e8e5dd; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel hud-card">
+    <span class="tag teal">Báo Cáo ESG 3D • Giấy Mỹ Thuật Ivory</span>
+    <h1 id="esgTitle">Báo Cáo Phát Triển Bền Vững 2026</h1>
+    <p id="esgDesc">Thay vì PDF 100 trang khô khan, số liệu tăng trưởng xanh, tua-bin điện gió và cánh rừng tái sinh tự bật dựng 3D theo từng năm.</p>
+    <div class="field">
+      <label><span>Chọn năm báo cáo</span><span id="yrLbl">Năm 2026</span></label>
+      <div class="pill-list">
+        <button class="btn" data-yr="2023">2023</button>
+        <button class="btn" data-yr="2024">2024</button>
+        <button class="btn" data-yr="2025">2025</button>
+        <button class="btn active" data-yr="2026">2026</button>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Năng lượng sạch</div><div class="v" id="sRenew">100%</div></div>
+      <div class="stat"><div class="k">Cây rừng đã trồng</div><div class="v" id="sTrees">1.000.000</div></div>
+      <div class="stat"><div class="k">Giảm phát thải CO₂</div><div class="v hot" id="sCo2">-68%</div></div>
+      <div class="stat"><div class="k">Doanh thu xanh</div><div class="v" id="sRev">4.200 tỷ</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-focus="all">Toàn cảnh ESG</button>
+    <button class="btn" data-focus="bars">Biểu đồ Tăng trưởng</button>
+    <button class="btn" data-focus="energy">Điện Gió & Mặt Trời</button>
+    <button class="btn" data-focus="forest">Rừng Tái Sinh</button>
+    <button class="btn accent" id="btnFoldEsg">Gấp / Mở Báo Cáo</button>
+  </div>
+
+  <script type="module" src="./6-esg.js"></script>
+</body>
+</html>

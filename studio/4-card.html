@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Thiệp Pop-Up 3D Cá Nhân Hóa — Tết, Trung Thu & Sinh Nhật</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #a83328; }
+  .greeting-banner {
+    position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 25;
+    text-align: center; padding: 11px 24px; max-width: min(460px, 88vw);
+    pointer-events: none;
+  }
+  .greeting-banner .to { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #b83227; }
+  .greeting-banner .msg {
+    font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; color: #241911; margin: 3px 0 2px;
+  }
+  .greeting-banner .from { font-size: 11.5px; font-style: italic; color: #6a523c; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched greeting-banner">
+    <div class="to" id="cardTo">Gửi tặng: Người Bạn Quý</div>
+    <div class="msg" id="cardMsg">Chúc Mừng Năm Mới — Vạn Sự Như Ý!</div>
+    <div class="from" id="cardFrom">— Từ: Studio Tranh Giấy 3D</div>
+  </div>
+
+  <div class="panel stitched hud-card" style="top: 168px; width: 290px;">
+    <span class="tag">Thiệp 3D Cá Nhân Hóa</span>
+    <h1>Tùy Chỉnh Thiệp</h1>
+    <div class="field">
+      <label><span>Chủ đề dịp lễ</span></label>
+      <div class="pill-list">
+        <button class="btn active" data-theme="tet">Tết</button>
+        <button class="btn" data-theme="midautumn">Trung Thu</button>
+        <button class="btn" data-theme="birthday">Sinh Nhật</button>
+      </div>
+    </div>
+    <div class="field">
+      <label><span>Gửi tặng</span></label>
+      <input type="text" id="inTo" value="Người Bạn Quý">
+    </div>
+    <div class="field">
+      <label><span>Lời chúc trên thiệp</span></label>
+      <input type="text" id="inMsg" value="Chúc Mừng Năm Mới — Vạn Sự Như Ý!">
+    </div>
+    <div class="field">
+      <label><span>Người gửi</span></label>
+      <input type="text" id="inFrom" value="Studio Tranh Giấy 3D">
+    </div>
+    <button class="btn primary" id="btnShare" style="width:100%;">Sao chép Link Thiệp Gửi Tặng</button>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn accent" id="btnFoldCard">Mở / Gấp Thiệp Pop-Up 3D</button>
+    <button class="btn primary" id="btnFireworks">Bắn Pháo Hoa Giấy</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./4-card.js"></script>
+</body>
+</html>

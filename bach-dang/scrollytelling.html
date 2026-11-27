@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bạch Đằng 938 — Web Scrollytelling Chất Liệu Vải</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --linen: #f5ecdc;
+    --indigo: #1f3e4d;
+    --indigo-soft: #2e5668;
+    --lacquer: #b83227;
+    --gold: #d9a441;
+    --ink: #2c2017;
+    --muted: #62503e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #c5b69b;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* Fixed full-viewport 3D WebGL canvas behind scroll content */
+  #stage {
+    position: fixed; inset: 0; z-index: 1;
+    pointer-events: none;
+  }
+  #stage canvas {
+    display: block; width: 100%; height: 100%;
+    pointer-events: auto;
+  }
+
+  /* Top navigation bar */
+  .mode-nav {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+    display: flex; gap: 6px; padding: 5px 7px;
+    background: rgba(246, 238, 222, 0.92);
+    border: 1.5px solid rgba(110, 82, 54, 0.4);
+    border-radius: 99px;
+    box-shadow: 0 6px 20px rgba(30, 22, 14, 0.2);
+    backdrop-filter: blur(6px);
+  }
+  .mode-nav a {
+    text-decoration: none;
+    font-size: 12px; font-weight: 600; color: var(--ink);
+    padding: 6px 13px; border-radius: 99px;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .mode-nav a:hover { background: rgba(31, 62, 77, 0.1); }
+  .mode-nav a.active {
+    background: var(--indigo); color: #fff6e6;
+    box-shadow: 0 2px 8px rgba(31, 62, 77, 0.35);
+  }
+
+  /* Sound & Artifact toolbar top-right */
+  .top-right-bar {
+    position: fixed; top: 14px; right: 16px; z-index: 40;
+    display: flex; gap: 8px;
+  }
+  .pill-btn {
+    appearance: none; cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px; font-weight: 600; color: var(--ink);
+    background: rgba(246, 238, 222, 0.92);
+    border: 1.5px solid rgba(110, 82, 54, 0.4);
+    border-radius: 99px; padding: 7px 14px;
+    box-shadow: 0 4px 14px rgba(30, 22, 14, 0.18);
+    transition: all 0.16s ease;
+  }
+  .pill-btn:hover { background: #fff9ee; transform: translateY(-1px); }
+  .pill-btn.on { background: var(--lacquer); color: #fff6e6; border-color: #8f2219; }
+
+  /* Stitched vertical progress thread (right edge) */
+  .progress-rail {
+    position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 35;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .rail-track {
+    position: absolute; top: 8px; bottom: 8px; width: 2px;
+    border-left: 2px dashed rgba(245, 236, 220, 0.72);
+    z-index: -1;
+  }
+  .rail-dot {
+    width: 12px; height: 12px; border-radius: 50%; cursor: pointer;
+    background: rgba(245, 236, 220, 0.85);
+    border: 2px solid var(--indigo);
+    transition: transform 0.2s ease, background 0.2s ease;
+    position: relative;
+  }
+  .rail-dot.active {
+    background: var(--lacquer); border-color: var(--gold); transform: scale(1.35);
+  }
+  .rail-dot span {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    background: rgba(31, 62, 77, 0.9); color: #fff6e6;
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s;
+  }
+  .rail-dot:hover span { opacity: 1; }
+
+  /* Scroll narrative column */
+  .scroll-story {
+    position: relative; z-index: 20;
+    pointer-events: none;
+  }
+  .beat {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 96px 24px 72px 44px;
+  }
+  .beat.center { justify-content: center; text-align: center; padding-left: 24px; }
+  .beat.right { justify-content: flex-end; padding-right: 64px; padding-left: 24px; }
+
+  .cloth-card {
+    pointer-events: auto;
+    width: min(410px, 92vw);
+    padding: 22px 24px 20px;
+    background:
+      repeating-linear-gradient(0deg, rgba(90,64,38,0.03) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(90deg, rgba(90,64,38,0.03) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, rgba(248,240,226,0.93), rgba(235,221,196,0.91));
+    border: 1.5px solid rgba(110, 82, 54, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 12px 34px rgba(28, 20, 12, 0.28);
+    position: relative;
+    backdrop-filter: blur(5px);
+    opacity: 0.72;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .beat.active .cloth-card { opacity: 1; transform: translateY(0); }
+  .cloth-card::after {
+    content: ""; position: absolute; inset: 6px;
+    border: 1.5px dashed rgba(154, 118, 78, 0.55);
+    border-radius: 8px; pointer-events: none;
+  }
+  .beat-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--lacquer); margin-bottom: 6px;
+  }
+  .beat-pill {
+    background: rgba(31, 62, 77, 0.12); color: var(--indigo);
+    padding: 2px 8px; border-radius: 99px; font-size: 10.5px;
+    border: 1px dashed rgba(31, 62, 77, 0.4);
+  }
+  .cloth-card h1, .cloth-card h2 {
+    margin: 2px 0 10px;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--indigo); line-height: 1.2;
+  }
+  .cloth-card h1 { font-size: 30px; }
+  .cloth-card h2 { font-size: 22px; }
+  .cloth-card p {
+    margin: 0 0 12px; font-size: 13.6px; line-height: 1.62; color: #3a2d20;
+  }
+  .craft-callout {
+    font-size: 12px; line-height: 1.5; color: var(--indigo);
+    background: rgba(46, 86, 104, 0.09);
+    border-left: 3px solid var(--gold);
+    padding: 8px 11px; border-radius: 0 7px 7px 0;
+    margin-bottom: 12px;
+  }
+  .scroll-cue {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--lacquer);
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+  /* Artifact inspect chips inside story cards */
+  .artifact-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  }
+  .artifact-chip {
+    appearance: none; cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 11.5px; font-weight: 600; color: var(--indigo);
+    background: rgba(255, 250, 240, 0.85);
+    border: 1.5px dashed rgba(31, 62, 77, 0.5);
+    border-radius: 99px; padding: 5px 11px;
+    transition: all 0.16s ease;
+  }
+  .artifact-chip:hover { background: var(--indigo); color: #fff6e6; border-style: solid; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+  .cta-btn {
+    text-decoration: none; cursor: pointer;
+    font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 8px;
+    border: 1.5px solid #8a2018; background: var(--lacquer); color: #fff7e8;
+    box-shadow: 0 5px 16px rgba(140, 32, 24, 0.3);
+  }
+  .cta-btn.secondary {
+    background: var(--indigo); border-color: #162e3a;
+  }
+
+  /* Artifact Modal / Popover */
+  .artifact-modal {
+    position: fixed; right: 54px; bottom: 24px; z-index: 45;
+    width: min(350px, 90vw); padding: 16px 18px;
+    background: linear-gradient(160deg, rgba(250,244,232,0.97), rgba(236,223,198,0.96));
+    border: 2px solid var(--indigo); border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(24, 18, 12, 0.35);
+    display: none;
+  }
+  .artifact-modal.open { display: block; }
+  .artifact-modal::after {
+    content: ""; position: absolute; inset: 5px;
+    border: 1.5px dashed rgba(217, 164, 65, 0.75); border-radius: 8px; pointer-events: none;
+  }
+  .artifact-modal-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+  }
+  .artifact-modal h3 {
+    margin: 0; font-family: 'Playfair Display', serif; font-size: 17px; color: var(--indigo);
+  }
+  .close-x {
+    appearance: none; background: none; border: none; font-size: 18px; cursor: pointer; color: var(--muted);
+  }
+  .artifact-modal p { margin: 0 0 8px; font-size: 12.6px; line-height: 1.55; }
+  .artifact-spec {
+    font-size: 11.5px; color: var(--lacquer); font-weight: 600;
+  }
+
+  @media (max-width: 780px) {
+    .beat { padding: 80px 14px 60px; align-items: flex-end; }
+    .beat.right { justify-content: center; padding-right: 14px; }
+    .progress-rail { right: 8px; }
+    .mode-nav a { font-size: 11px; padding: 5px 9px; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <nav class="mode-nav" aria-label="Chế độ trải nghiệm">
+    <a href="../index.html">← Trang Chủ Studio</a>
+    <a href="./index.html">Tranh 3D Tự Do</a>
+    <a href="./scrollytelling.html" class="active">Web Scrollytelling</a>
+    <a href="./game.html">Mini-Game Chiến Thuật</a>
+  </nav>
+
+  <div class="top-right-bar">
+    <button class="pill-btn" id="btnSound">Bật âm thanh</button>
+  </div>
+
+  <div class="progress-rail" id="rail">
+    <div class="rail-track"></div>
+  </div>
+
+  <main class="scroll-story">
+    <section class="beat center active" data-beat="0">
+      <div class="cloth-card">
+        <div class="beat-kicker">Lịch Sử Việt Nam • Năm 938 <span class="beat-pill">Tranh vải nổi 3D</span></div>
+        <h1>Bạch Đằng Giang</h1>
+        <p>Mùa đông năm 938, trên cửa biển sóng dữ miền Đông Bắc, <strong>Ngô Quyền</strong> đã dùng quy luật thủy triều và hàng trăm cọc gỗ bịt sắt để đánh tan thủy quân Nam Hán — chấm dứt hơn 1.000 năm Bắc thuộc.</p>
+        <div class="craft-callout">Toàn bộ khung cảnh phía sau được dựng 3D hoàn toàn bằng <strong>vải lanh dệt, vải chàm thêu sóng Sashiko và chỉ khâu tay</strong>.</div>
+        <div class="scroll-cue">↓ Cuộn chuột xuống để mở từng hồi lịch sử</div>
+      </div>
+    </section>
+
+    <section class="beat" data-beat="1">
+      <div class="cloth-card">
+        <div class="beat-kicker">Chương I • Triều Rút <span class="beat-pill">Mực nước: Thấp</span></div>
+        <h2>Bãi cọc gỗ lim bịt sắt</h2>
+        <p>Biết chiến thuyền địch to lớn nhưng nặng nề, Ngô Quyền cho quân đẽo hàng trăm thân gỗ lim nhọn, bịt đầu sắt rồi đóng dày đặc thành trận địa ngầm giữa lòng sông Bạch Đằng lúc nước triều rút cạn.</p>
+        <div class="craft-callout">Quan sát cận cảnh lòng sông: từng chiếc cọc vải nâu khâu dọc nổi bật đầu mũi sắt vải xám bạc giữa nền sóng chàm.</div>
+        <div class="artifact-row">
+          <button class="artifact-chip" data-artifact="stake">Soi hiện vật: Cọc bịt sắt</button>
+          <button class="artifact-chip" data-artifact="river">Địa hình cửa biển</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat right" data-beat="2">
+      <div class="cloth-card">
+        <div class="beat-kicker">Chương II • Bờ Đông <span class="beat-pill">Trận địa mai phục</span></div>
+        <h2>Ngô Quyền & đại quân ẩn mình</h2>
+        <p>Dọc hai bên bờ sông, phía sau rừng đước rậm và những dãy núi đá vôi chập chùng, đại quân Đại Việt cùng hàng chục thuyền nhẹ được bố trí mai phục kín đáo, chờ hiệu lệnh từ đồi chỉ huy.</p>
+        <div class="craft-callout">Trên bờ Đông, lá cờ đỏ son thêu mặt trời trống đồng bằng chỉ vàng đứng cạnh tượng Ngô Quyền khoác áo gấm đỏ.</div>
+        <div class="artifact-row">
+          <button class="artifact-chip" data-artifact="banner">Soi hiện vật: Cờ lệnh trống đồng</button>
+          <button class="artifact-chip" data-artifact="vietboat">Thuyền nhẹ Đại Việt</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat" data-beat="3">
+      <div class="cloth-card">
+        <div class="beat-kicker">Chương III • Triều Cường <span class="beat-pill">Mực nước: Dâng cao</span></div>
+        <h2>Nước dâng che bẫy, nhử địch vào sâu</h2>
+        <p>Khi thủy triều lên cao, màn nước sông Bạch Đằng ngập kín đầu cọc, xóa sạch dấu vết trận địa ngầm. Ngô Quyền tung đội thuyền nhẹ ra khiêu chiến rồi giả thua rút chạy, kéo đoàn đại chiến thuyền của thái tử Lưu Hoằng Tháo tiến sâu vào bẫy.</p>
+        <div class="craft-callout">Tấm vải lụa chàm thủy triều vừa dâng lên phủ trọn bãi cọc — 5 đại chiến thuyền buồm gấm Nam Hán đã tiến vào đúng tâm điểm!</div>
+        <div class="artifact-row">
+          <button class="artifact-chip" data-artifact="hanship">Soi hiện vật: Đại chiến thuyền Nam Hán</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat right" data-beat="4">
+      <div class="cloth-card">
+        <div class="beat-kicker">Chương IV • Triều Rút Mạnh <span class="beat-pill">Tổng phản công</span></div>
+        <h2>Cọc sắt đâm thuyền, lửa rợp cửa sông</h2>
+        <p>Đúng lúc nước triều rút nhanh, hàng cọc bịt sắt nhô lên đâm thủng đáy những chiến thuyền khổng lồ. Từ hai bên bờ, trống trận nổi vang, thuyền nhẹ Đại Việt ập ra giáp công, tên lửa bay rợp trời nhấn chìm hoàn toàn thủy quân Nam Hán!</p>
+        <div class="craft-callout">Ngọn lửa vải thêu bùng lên trên boong tàu địch đang nghiêng ngả, những mũi tên lửa vút qua nền sông vải chàm.</div>
+      </div>
+    </section>
+
+    <section class="beat center" data-beat="5">
+      <div class="cloth-card">
+        <div class="beat-kicker">Khúc Khải Hoàn • 938 <span class="beat-pill">Kỷ nguyên độc lập</span></div>
+        <h2>Mở đầu nền tự chủ lâu dài</h2>
+        <p>Chiến thắng Bạch Đằng năm 938 đập tan mộng xâm lăng của nhà Nam Hán, đưa Ngô Quyền lên ngôi vua đóng đô ở Cổ Loa, mở ra thời kỳ độc lập tự chủ lâu dài của dân tộc Việt Nam — và truyền cảm hứng cho hai đại thắng Bạch Đằng năm 981 và 1288 sau này.</p>
+        <div class="cta-row">
+          <a href="./game.html" class="cta-btn">Chơi Mini-Game Cắm Cọc – Nhử Địch →</a>
+          <a href="./index.html" class="cta-btn secondary">Mở Tranh 3D Khám Phá Tự Do</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="artifact-modal" id="artifactModal">
+    <div class="artifact-modal-head">
+      <h3 id="artTitle">Hiện vật</h3>
+      <button class="close-x" id="artClose" aria-label="Đóng">×</button>
+    </div>
+    <p id="artBody"></p>
+    <div class="artifact-spec" id="artSpec"></div>
+  </div>
+
+  <script type="module" src="./scrollytelling.js?v=2"></script>
+</body>
+</html>

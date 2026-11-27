@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Pomodoro Pop-Up Town — Thế Giới Tập Trung Lo-Fi 3D</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #b8c2a6; }
+  .timer-display {
+    font-size: 42px; font-weight: 800; letter-spacing: .04em; color: var(--teal);
+    text-align: center; margin: 6px 0 8px; font-variant-numeric: tabular-nums;
+  }
+  .timer-actions { display: flex; gap: 6px; margin-bottom: 10px; }
+  .timer-actions .btn { flex: 1; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag">Sức Khỏe Tinh Thần • Lo-Fi Pomodoro</span>
+    <h1>Thị Trấn Tập Trung</h1>
+    <p>Mỗi phiên tập trung hoàn thành sẽ <strong>bật dựng thêm 1 công trình vải/giấy</strong> mới cho thị trấn của bạn.</p>
+    <div class="timer-display" id="timerTxt">25:00</div>
+    <div class="timer-actions">
+      <button class="btn primary" id="btnTimerToggle">Bắt đầu</button>
+      <button class="btn" id="btnTimerReset">Đặt lại</button>
+    </div>
+    <button class="btn accent" id="btnDemoGrow" style="width:100%;">+ Hoàn thành 1 phiên (Thử dựng nhà ngay!)</button>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Phiên hoàn thành</div><div class="v hot" id="sessVal">3</div></div>
+      <div class="stat"><div class="k">Công trình đã mở</div><div class="v" id="buildVal">3 / 12</div></div>
+    </div>
+  </div>
+
+  <div class="panel stitched hud-right">
+    <h2>Âm Thanh Lo-Fi (Web Audio)</h2>
+    <p>Kéo thanh âm lượng để tự phối không gian thư giãn cho riêng bạn.</p>
+    <div class="field"><label><span>Tiếng mưa rơi</span><span id="vRain">0%</span></label><input type="range" id="sRain" min="0" max="100" value="0"></div>
+    <div class="field"><label><span>Gió rừng nhẹ</span><span id="vWind">0%</span></label><input type="range" id="sWind" min="0" max="100" value="0"></div>
+    <div class="field"><label><span>Lửa trại ấm</span><span id="vFire">0%</span></label><input type="range" id="sFire" min="0" max="100" value="0"></div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-weather="day">Nắng ấm</button>
+    <button class="btn" data-weather="sunset">Hoàng hôn</button>
+    <button class="btn" data-weather="night">Đêm đom đóm</button>
+    <button class="btn" data-weather="rain">Mưa rả rích</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./7-pomodoro.js"></script>
+</body>
+</html>

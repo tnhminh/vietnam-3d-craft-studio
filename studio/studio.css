@@ -1,0 +1,117 @@
+/* studio.css — Shared tactile craft UI stylesheet for Papercraft Studio (7 prototypes) */
+:root {
+  --paper: #f6f0e4;
+  --paper-deep: #eae0cc;
+  --ink: #261e17;
+  --muted: #655544;
+  --accent: #b83c2a;
+  --teal: #1f4b57;
+  --gold: #d49d3b;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  user-select: none;
+}
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+
+/* Unified Studio Navigation Pill */
+.studio-nav {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 3px; padding: 4px 6px;
+  background: rgba(248, 243, 232, 0.93);
+  border: 1.5px solid rgba(100, 78, 52, 0.35);
+  border-radius: 99px;
+  box-shadow: 0 6px 20px rgba(26, 20, 12, 0.18);
+  backdrop-filter: blur(8px);
+  max-width: 96vw; overflow-x: auto;
+}
+.studio-nav a {
+  text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink);
+  padding: 5px 10px; border-radius: 99px; white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.studio-nav a:hover { background: rgba(31, 75, 87, 0.1); }
+.studio-nav a.active { background: var(--teal); color: #fff8ea; }
+
+/* Craft Panel */
+.panel {
+  background: linear-gradient(160deg, rgba(250, 245, 235, 0.94), rgba(238, 228, 208, 0.92));
+  border: 1.5px solid rgba(105, 82, 56, 0.36);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(28, 20, 12, 0.22);
+  position: relative;
+  backdrop-filter: blur(6px);
+}
+.panel.stitched::after {
+  content: ""; position: absolute; inset: 5px;
+  border: 1.5px dashed rgba(152, 118, 78, 0.5); border-radius: 8px; pointer-events: none;
+}
+
+.hud-card {
+  position: fixed; top: 60px; left: 16px; z-index: 30;
+  width: min(335px, 90vw); padding: 15px 18px;
+}
+.hud-right {
+  position: fixed; top: 60px; right: 16px; z-index: 30;
+  width: min(295px, 88vw); padding: 14px 16px;
+}
+.dock {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: center; gap: 8px; padding: 8px 11px; flex-wrap: wrap; justify-content: center;
+  max-width: 94vw;
+}
+
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px; background: var(--accent); color: #fff7ea;
+}
+.tag.teal { background: var(--teal); }
+.tag.gold { background: #a87420; }
+.hud-card h1, .hud-right h2 {
+  margin: 6px 0 6px; font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; color: var(--teal);
+}
+.hud-card h1 { font-size: 20px; }
+.hud-right h2 { font-size: 16px; }
+.hud-card p, .hud-right p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: #3d3022; }
+
+.btn {
+  appearance: none; cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  padding: 8px 13px; border-radius: 8px;
+  border: 1.5px solid rgba(105, 82, 56, 0.38);
+  background: #fbf6ec; color: var(--ink);
+  transition: all 0.14s ease; white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); background: #fffdf7; }
+.btn.active, .btn.primary { background: var(--teal); color: #fff8ea; border-color: #15343d; }
+.btn.active:hover, .btn.primary:hover, .btn.active:focus, .btn.primary:focus { background: #295f6e; color: #fff8ea; }
+.btn.accent { background: var(--accent); color: #fff8ea; border-color: #8f291a; }
+.btn.accent:hover, .btn.accent:focus { background: #cf4632; color: #fff8ea; }
+
+.field { margin-bottom: 9px; }
+.field label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+.field input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+.field input[type="text"], .field textarea {
+  width: 100%; font-family: inherit; font-size: 12.5px; padding: 6px 9px;
+  border-radius: 7px; border: 1.5px solid rgba(105, 82, 56, 0.35); background: rgba(255,253,248,0.9); color: var(--ink);
+}
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.stat {
+  background: rgba(31, 75, 87, 0.08); border: 1px dashed rgba(31, 75, 87, 0.32);
+  border-radius: 8px; padding: 7px 9px;
+}
+.stat .k { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.stat .v { font-size: 16px; font-weight: 800; color: var(--teal); margin-top: 1px; }
+.stat .v.hot { color: var(--accent); }
+
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.toast {
+  position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 55;
+  background: rgba(31, 75, 87, 0.94); color: #fff8ea; font-size: 12px; font-weight: 600;
+  padding: 7px 15px; border-radius: 99px; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+}
+.toast.show { opacity: 1; }
