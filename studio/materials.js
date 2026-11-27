@@ -148,6 +148,12 @@ export function mountStudioNav(activeId) {
     { id: '5', href: './5-craft.html', label: '5. Thổ Cẩm' },
     { id: '6', href: './6-esg.html', label: '6. Báo Cáo ESG' },
     { id: '7', href: './7-pomodoro.html', label: '7. Pomodoro' },
+    { id: '8', href: './8-wedding.html', label: '8. Thiệp Cưới' },
+    { id: '9', href: './9-portfolio.html', label: '9. Portfolio' },
+    { id: '10', href: './10-festival.html', label: '10. Lễ Hội' },
+    { id: '11', href: './11-manual.html', label: '11. Lắp Ráp' },
+    { id: '12', href: './12-language.html', label: '12. Ngoại Ngữ' },
+    { id: '13', href: './13-family.html', label: '13. Gia Phả' },
   ];
   const nav = document.createElement('nav');
   nav.className = 'studio-nav';

@@ -1,6 +1,6 @@
 # Vietnam 3D Craft Studio
 
-Bộ sưu tập **10 trải nghiệm Web 3D & Mini-Game tương tác theo phong cách thủ công (Pop-Up Craft)** chạy trực tiếp trên trình duyệt bằng **Three.js + HTML5 Canvas procedural** (không cần file model 3D hay ảnh nặng).
+Bộ sưu tập **16 trải nghiệm Web 3D & Mini-Game tương tác theo phong cách thủ công (Pop-Up Craft)** chạy trực tiếp trên trình duyệt bằng **Three.js + HTML5 Canvas procedural** (không cần file model 3D hay ảnh nặng).
 
 👉 **Live Demo (GitHub Pages):** https://tnhminh.github.io/vietnam-3d-craft-studio/
 
@@ -11,7 +11,7 @@ Bộ sưu tập **10 trải nghiệm Web 3D & Mini-Game tương tác theo phong 
 - **Web Scrollytelling (`bach-dang/scrollytelling.html`)**: Cuộn trang qua 6 chương lịch sử, bấm soi từng hiện vật vải 3D & bật âm thanh trống trận Web Audio.
 - **Mini-Game Chiến Thuật (`bach-dang/game.html`)**: Tự tay cắm 10 cụm cọc sắt khi triều rút, lái thuyền nhẹ Đại Việt nhử 5 chiến thuyền Nam Hán lúc triều dâng, rồi phất cờ tổng phản công.
 
-### 2. 7 Ứng dụng 3D Thủ Công Đa Lĩnh Vực (`studio/`)
+### 2. 13 Ứng dụng 3D Thủ Công Đa Lĩnh Vực (`studio/`)
 1. **F&B • Cà Phê Tây Nguyên** (`studio/1-coffee.html`) — Bao bố & Giấy Kraft tái chế.
 2. **Bất Động Sản • Sa Bàn Kiến Trúc** (`studio/2-realestate.html`) — Giấy Ivory & Gỗ Balsa, thanh kéo nắng thật 06:00–20:00, bật/gấp 4 phân khu.
 3. **STEM • Biến Đổi Khí Hậu** (`studio/3-stem.html`) — Vải nỉ thủ công, mô phỏng băng tan, nước biển dâng & trồng rừng ngập mặn chắn sóng.
@@ -19,6 +19,12 @@ Bộ sưu tập **10 trải nghiệm Web 3D & Mini-Game tương tác theo phong 
 5. **Thời Trang Thủ Công • Tách Lớp 3D** (`studio/5-craft.html`) — Lụa tơ tằm & Thổ cẩm, thanh Exploded View tách 5 lớp thủ công & 3 phối màu.
 6. **Doanh Nghiệp • Báo Cáo ESG 3D** (`studio/6-esg.html`) — Giấy mỹ thuật Ivory, lọc dữ liệu 2023–2026, tua-bin quay & rừng mọc pop-up.
 7. **Lo-Fi Focus • Thị Trấn Pomodoro** (`studio/7-pomodoro.html`) — Vải nỉ & đèn ấm, 12 công trình mở khóa theo phiên tập trung, bộ trộn âm thanh Lo-Fi Web Audio & 4 kiểu thời tiết.
+8. **Sự Kiện • Thiệp Cưới 3D Pop-Up** (`studio/8-wedding.html`) — Giấy ép kim & lụa trắng, cổng hoa 3D, RSVP, tung hoa & QR mừng cưới.
+9. **Cá Nhân • Portfolio & CV Bàn Làm Việc 3D** (`studio/9-portfolio.html`) — Bàn giấy bìa & gỗ balsa với 4 vật thể dự án tương tác.
+10. **Sự Kiện • Bản Đồ Lễ Hội 3D (QR Map)** (`studio/10-festival.html`) — Giấy màu thủ công, vòng quay đu quay 3D xoay & 3 khung giờ ánh sáng.
+11. **Nội Thất • Hướng Dẫn Lắp Ráp 3D** (`studio/11-manual.html`) — Giấy kỹ thuật & gỗ ép, lắp ghế gỗ 5 bước + thanh tách rời khớp nối.
+12. **Giáo Dục • Học Ngoại Ngữ Theo Bối Cảnh 3D** (`studio/12-language.html`) — Căn phòng vải nỉ 3D học tiếng Anh / Nhật / Hàn kèm giọng đọc phát âm.
+13. **Gia Đình • Cây Gia Phả & Sách Kỷ Niệm 3D** (`studio/13-family.html`) — Album vải lanh cổ với cây gia phả 3 đời, 4 khung ảnh sepia & thêm kỷ niệm mới.
 
 ## Chạy Local
 

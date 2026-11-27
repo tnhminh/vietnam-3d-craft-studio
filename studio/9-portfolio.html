@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09. Portfolio &amp; CV 3D — Bàn Làm Việc Giấy &amp; Gỗ Balsa</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #d8c8b0; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel hud-card">
+    <span class="tag teal">Portfolio 3D • Bàn Làm Việc Giấy &amp; Balsa</span>
+    <h1 id="pfTitle">Minh Studio — Creative Developer</h1>
+    <p id="pfDesc">Thay vì gửi file PDF CV tĩnh, khách hàng và nhà tuyển dụng xoay bàn làm việc 3D và chọn từng vật thể để xem dự án tiêu biểu.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Vai trò</div><div class="v" id="pfRole">Creative Tech</div></div>
+      <div class="stat"><div class="k">Kinh nghiệm</div><div class="v hot" id="pfYear">6+ năm</div></div>
+    </div>
+    <button class="btn accent" id="btnHire" style="width:100%;margin-top:10px;">Liên Hệ Hợp Tác / Tải CV</button>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-item="desk">Toàn Bàn Làm Việc</button>
+    <button class="btn" data-item="laptop">1. Laptop (Web 3D)</button>
+    <button class="btn" data-item="sketch">2. Sổ Phác Thảo (UI/UX)</button>
+    <button class="btn" data-item="model">3. Mô Hình (Kiến Trúc)</button>
+    <button class="btn" data-item="trophy">4. Cúp (Giải Thưởng)</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./9-portfolio.js"></script>
+</body>
+</html>

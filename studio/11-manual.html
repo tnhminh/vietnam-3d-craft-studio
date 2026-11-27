@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Hướng Dẫn Lắp Ráp 3D — Giấy Kỹ Thuật &amp; Gỗ Ép</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #dce4ea; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel hud-card">
+    <span class="tag teal">Interactive Manual • Giấy Kỹ Thuật &amp; Gỗ Ép</span>
+    <h1 id="manTitle">Bước 1 / 5: Khung Chân Trái</h1>
+    <p id="manDesc">Đặt khung chân gỗ sồi trái đứng vững trên mặt phẳng làm việc. Chú ý hai lỗ chốt mộng hướng vào trong.</p>
+    <div class="field">
+      <label><span>Tách rời kiểm tra khớp nối</span><span id="manExpLbl">0%</span></label>
+      <input type="range" id="manExp" min="0" max="100" value="0">
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Tiến độ lắp ráp</div><div class="v hot" id="manProg">20%</div></div>
+      <div class="stat"><div class="k">Bộ phận gắn</div><div class="v" id="manParts">1 / 5</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn" id="btnPrev">← Bước Trước</button>
+    <button class="btn active" data-step="1">B1</button>
+    <button class="btn" data-step="2">B2</button>
+    <button class="btn" data-step="3">B3</button>
+    <button class="btn" data-step="4">B4</button>
+    <button class="btn" data-step="5">B5</button>
+    <button class="btn primary" id="btnNext">Bước Tiếp →</button>
+  </div>
+
+  <script type="module" src="./11-manual.js"></script>
+</body>
+</html>

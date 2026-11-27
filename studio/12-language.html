@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Học Ngoại Ngữ Theo Bối Cảnh 3D — Vải Nỉ &amp; Giấy Màu</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #e8ded0; }
+  .vocab-box {
+    margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: rgba(31, 75, 87, 0.09); border: 1.5px dashed rgba(31, 75, 87, 0.4);
+  }
+  .vocab-word { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+  .vocab-ipa { font-size: 12px; color: var(--muted); font-weight: 600; margin: 2px 0 6px; }
+  .vocab-sent { font-size: 12.2px; color: var(--teal); font-style: italic; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag">Học Ngoại Ngữ 3D • Vải Nỉ &amp; Âm Thanh</span>
+    <h1>Căn Phòng Từ Vựng 3D</h1>
+    <p>Chọn ngôn ngữ rồi chạm vào từng đồ vật bên dưới để nghe phát âm chuẩn cùng câu giao tiếp ngay trong bối cảnh.</p>
+    <div class="field">
+      <label><span>Chọn ngôn ngữ học</span></label>
+      <div class="pill-list">
+        <button class="btn active" data-lang="en">Tiếng Anh</button>
+        <button class="btn" data-lang="ja">Tiếng Nhật</button>
+        <button class="btn" data-lang="ko">Tiếng Hàn</button>
+      </div>
+    </div>
+    <div class="vocab-box">
+      <div class="vocab-word" id="vWord">Bookshelf</div>
+      <div class="vocab-ipa" id="vIpa">/ˈbʊk.ʃelf/ • Giá sách</div>
+      <div class="vocab-sent" id="vSent">"There are many storybooks on the bookshelf."</div>
+    </div>
+    <button class="btn primary" id="btnSpeak" style="width:100%;margin-top:9px;">🔊 Nghe Phát Âm Lại</button>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-obj="bookshelf">Giá Sách</button>
+    <button class="btn" data-obj="lamp">Đèn Bàn</button>
+    <button class="btn" data-obj="cat">Con Mèo</button>
+    <button class="btn" data-obj="plant">Chậu Cây</button>
+    <button class="btn" data-obj="window">Cửa Sổ</button>
+  </div>
+
+  <script type="module" src="./12-language.js"></script>
+</body>
+</html>

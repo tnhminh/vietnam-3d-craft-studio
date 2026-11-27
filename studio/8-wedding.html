@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08. Thiệp Cưới 3D Pop-Up — Giấy Ép Kim & Lụa Trắng</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #e8ded4; }
+  .couple-banner {
+    position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 25;
+    text-align: center; padding: 10px 24px; pointer-events: none; max-width: 90vw;
+  }
+  .couple-banner .sub { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #a8646a; }
+  .couple-banner .names { font-family: 'Playfair Display', serif; font-size: 24px; font-style: italic; color: #2b211b; margin: 2px 0; }
+  .couple-banner .date { font-size: 11.5px; color: #6b5646; font-weight: 600; }
+  .qr-modal {
+    position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center;
+    background: rgba(30, 22, 18, 0.45); backdrop-filter: blur(4px);
+  }
+  .qr-modal.open { display: flex; }
+  .qr-box { width: 300px; padding: 20px; text-align: center; }
+  .qr-box canvas { width: 160px; height: 160px; margin: 8px auto 10px; border-radius: 8px; border: 2px solid #d4a246; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched couple-banner">
+    <div class="sub">Trân Trọng Kính Mời • Lễ Thành Hôn</div>
+    <div class="names" id="coupleNames">Minh Khôi &amp; Thanh Trúc</div>
+    <div class="date" id="countdownTxt">Chủ Nhật • 20.12.2026 • White Palace, TP.HCM</div>
+  </div>
+
+  <div class="panel stitched hud-card" style="top: 158px; width: 300px;">
+    <span class="tag" style="background:#b55b65;">Thiệp Cưới 3D • Ép Kim &amp; Lụa</span>
+    <h1>Xác Nhận Tham Dự (RSVP)</h1>
+    <div class="field"><label><span>Tên Cô Dâu &amp; Chú Rể (tùy chỉnh)</span></label><input type="text" id="inCouple" value="Minh Khôi & Thanh Trúc"></div>
+    <div class="field"><label><span>Tên khách mời</span></label><input type="text" id="inGuest" placeholder="Nhập tên của bạn..."></div>
+    <div class="field"><label><span>Số người tham dự</span><span id="guestCntLbl">2 khách</span></label><input type="range" id="guestSlider" min="1" max="5" value="2"></div>
+    <button class="btn primary" id="btnRsvp" style="width:100%;">Gửi Xác Nhận Tham Dự ✓</button>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Khách đã xác nhận</div><div class="v hot" id="rsvpTotal">128</div></div>
+      <div class="stat"><div class="k">Đếm ngược</div><div class="v" id="daysLeft">23 ngày</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn accent" id="btnFoldWed">Mở / Gấp Thiệp Cưới 3D</button>
+    <button class="btn primary" id="btnPetals">Tung Hoa Cưới</button>
+    <button class="btn" id="btnQr">Hộp Mừng Cưới (QR)</button>
+  </div>
+
+  <div class="qr-modal" id="qrModal">
+    <div class="panel stitched qr-box">
+      <h2 style="margin:0 0 4px;">Hộp Mừng Cưới Số</h2>
+      <p style="margin:0 0 6px;font-size:12px;">Quét mã QR gửi lời chúc phúc tới đôi uyên ương</p>
+      <canvas id="qrCanvas" width="160" height="160"></canvas>
+      <p style="font-size:11.5px;margin:0 0 10px;"><strong>Vietcombank</strong> • 0071 0009 8888</p>
+      <button class="btn primary" id="btnCloseQr" style="width:100%;">Đóng</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./8-wedding.js"></script>
+</body>
+</html>

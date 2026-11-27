@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Bản Đồ Lễ Hội &amp; Sự Kiện 3D (QR Map Giấy Màu)</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #c5cfa8; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag">QR Map Sự Kiện • Giấy Màu Thủ Công</span>
+    <h1 id="festTitle">Lễ Hội Mùa Thu — Công Viên Sáng Tạo</h1>
+    <p id="festDesc">Khách quét QR tại cổng để xem vị trí Sân khấu chính, Hội chợ sách, Phố ẩm thực và lịch diễn theo khung giờ.</p>
+    <div class="field">
+      <label><span>Khung giờ lễ hội</span><span id="slotLbl">16:00 • Hội chợ chiều</span></label>
+      <div class="pill-list">
+        <button class="btn active" data-slot="afternoon">16:00 Chiều</button>
+        <button class="btn" data-slot="sunset">18:00 Hoàng hôn</button>
+        <button class="btn" data-slot="concert">20:30 Đêm nhạc</button>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Đang diễn ra</div><div class="v hot" id="liveShow">Acoustic Indie</div></div>
+      <div class="stat"><div class="k">Gian hàng mở</div><div class="v">42 gian</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-zone="all">Toàn Bản Đồ</button>
+    <button class="btn" data-zone="stage">Sân Khấu Chính</button>
+    <button class="btn" data-zone="food">Phố Ẩm Thực</button>
+    <button class="btn" data-zone="books">Hội Chợ Sách</button>
+    <button class="btn" data-zone="wheel">Vòng Quay Check-in</button>
+  </div>
+
+  <script type="module" src="./10-festival.js"></script>
+</body>
+</html>

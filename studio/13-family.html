@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Sách Kỷ Niệm Gia Đình &amp; Gia Phả Số — Vải Lanh &amp; Album Cổ</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #cbb99d; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag gold">Gia Phả &amp; Kỷ Niệm • Vải Lanh &amp; Giấy Cổ</span>
+    <h1 id="famTitle">Cây Gia Phả &amp; Sách Kỷ Niệm</h1>
+    <p id="famDesc">Lưu giữ những dấu mốc thiêng liêng của gia đình trong cuốn album pop-up 3D bằng vải lanh mộc và giấy sepia cổ điển.</p>
+    <div class="field">
+      <label><span>Thêm lời nhắn kỷ niệm mới</span></label>
+      <input type="text" id="inMem" placeholder="VD: Chuyến đi Đà Lạt 2026...">
+    </div>
+    <button class="btn primary" id="btnAddMem" style="width:100%;">+ Lưu Kỷ Niệm Vào Album</button>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Thế hệ gia phả</div><div class="v">3 đời</div></div>
+      <div class="stat"><div class="k">Kỷ niệm đã lưu</div><div class="v hot" id="memCnt">4 dấu mốc</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-mem="tree">Cây Gia Phả</button>
+    <button class="btn" data-mem="grand">1978 • Ông Bà</button>
+    <button class="btn" data-mem="parents">2005 • Bố Mẹ</button>
+    <button class="btn" data-mem="trip">2024 • Chuyến Biển</button>
+    <button class="btn" data-mem="baby">2025 • Bé 1 Tuổi</button>
+    <button class="btn accent" id="btnFoldAlbum">Gấp / Mở Album</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./13-family.js"></script>
+</body>
+</html>
