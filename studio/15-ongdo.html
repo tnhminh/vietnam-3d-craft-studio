@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Phố Ông Đồ 3D — Xin Chữ Đầu Năm &amp; Tải Hình Nền</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #c9b595; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag">Phố Ông Đồ • Giấy Dó Đỏ &amp; Tre Nứa</span>
+    <h1 id="wordTitle">Chữ AN — Tâm An Vạn Sự An</h1>
+    <p id="wordDesc">Chọn một chữ cầu may đầu năm để Ông Đồ khai bút trên tờ giấy điều 3D, sau đó tải ngay ảnh thư pháp làm hình nền điện thoại!</p>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Chữ đã xin</div><div class="v hot" id="wordBadge">AN</div></div>
+      <div class="stat"><div class="k">Chất liệu</div><div class="v">Giấy Dó</div></div>
+    </div>
+    <button class="btn accent" id="btnDownloadCalli" style="width:100%;margin-top:10px;">⬇ Tải Ảnh Thư Pháp (PNG)</button>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-word="AN">Chữ AN</button>
+    <button class="btn" data-word="LỘC">Chữ LỘC</button>
+    <button class="btn" data-word="PHÚC">Chữ PHÚC</button>
+    <button class="btn" data-word="TÀI">Chữ TÀI</button>
+    <button class="btn" data-word="TÂM">Chữ TÂM</button>
+    <button class="btn" data-word="ĐẠT">Chữ ĐẠT</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./15-ongdo.js"></script>
+</body>
+</html>

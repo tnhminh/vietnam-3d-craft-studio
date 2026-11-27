@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Sách 3D "Tổng Kết Một Năm 2026" — Year-in-Review Pop-Up</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>body { background: #d6c8b6; }</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag gold">Year-in-Review • Sách 4 Mùa 3D</span>
+    <h1 id="yrTitle">Nhìn Lại Năm 2026 — 4 Mùa Rực Rỡ</h1>
+    <p id="yrDesc">Lật qua 4 mùa Xuân – Hạ – Thu – Đông trong cuốn sách pop-up 3D và thắp sáng Ngôi Sao Điều Ước cho năm mới 2027!</p>
+    <div class="field">
+      <label><span>Điều ước năm mới 2027 của bạn</span></label>
+      <input type="text" id="inWish" placeholder="VD: Khỏe mạnh, ra mắt sản phẩm 3D thành công...">
+    </div>
+    <button class="btn accent" id="btnLightWish" style="width:100%;">✨ Thắp Sáng Ngôi Sao 2027</button>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Mùa đang xem</div><div class="v" id="seasonBadge">4 Mùa</div></div>
+      <div class="stat"><div class="k">Trạng thái ước</div><div class="v hot" id="wishState">Chờ thắp</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-season="all">Toàn Sách 2026</button>
+    <button class="btn" data-season="spring">🌸 Xuân</button>
+    <button class="btn" data-season="summer">⛵ Hạ</button>
+    <button class="btn" data-season="autumn">🍁 Thu</button>
+    <button class="btn" data-season="winter">🏮 Đông</button>
+    <button class="btn primary" id="btnFoldBook">Gấp / Mở Sách</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./16-yearreview.js"></script>
+</body>
+</html>

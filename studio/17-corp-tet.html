@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Thiệp Chúc Tết 3D Doanh Nghiệp (B2B White-Label)</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #dcd5c9; }
+  .corp-banner {
+    position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 25;
+    text-align: center; padding: 10px 26px; pointer-events: none; max-width: 90vw;
+  }
+  .corp-banner .brand { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #b83227; }
+  .corp-banner .msg { font-family: 'Playfair Display', serif; font-size: 20px; color: #1f4b57; margin: 2px 0 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched corp-banner" id="corpBanner">
+    <div class="brand" id="outBrand">Tập Đoàn An Khang</div>
+    <div class="msg" id="outCeoMsg">Kính Chúc Quý Đối Tác Xuân 2027 Vững Bền &amp; Thịnh Vượng</div>
+  </div>
+
+  <div class="panel stitched hud-card" style="top: 150px;">
+    <span class="tag teal">B2B White-Label • Giấy Ivory &amp; Ép Kim</span>
+    <h1>Thiệp Tết Doanh Nghiệp 3D</h1>
+    <p>Giải pháp thiệp tri ân đối tác &amp; khách hàng cuối năm: tùy chỉnh tên thương hiệu, màu nhận diện và thông điệp CEO ngay trên trình duyệt.</p>
+    <div class="field">
+      <label><span>Tên doanh nghiệp / Thương hiệu</span></label>
+      <input type="text" id="inBrand" value="Tập Đoàn An Khang">
+    </div>
+    <div class="field">
+      <label><span>Thông điệp chúc Tết đối tác</span></label>
+      <input type="text" id="inCeoMsg" value="Kính Chúc Quý Đối Tác Xuân 2027 Vững Bền & Thịnh Vượng">
+    </div>
+    <div class="field">
+      <label><span>Bảng màu nhận diện</span></label>
+      <div class="pill-list">
+        <button class="btn active" data-palette="red">Đỏ Son</button>
+        <button class="btn" data-palette="teal">Xanh Chàm</button>
+        <button class="btn" data-palette="emerald">Ngọc Lục Bảo</button>
+      </div>
+    </div>
+    <button class="btn primary" id="btnShareCorp" style="width:100%;">Tạo Link Gửi Đối Tác</button>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn accent" id="btnFoldCorp">Gấp / Mở Thiệp 3D</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./17-corp-tet.js"></script>
+</body>
+</html>

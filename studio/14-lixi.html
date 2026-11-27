@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Lì Xì 3D &amp; Cây Mai Hái Lộc Gieo Quẻ Đầu Xuân</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #a82e24; }
+  .fortune-box {
+    margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: rgba(184, 50, 39, 0.1); border: 1.5px dashed #b83227;
+    text-align: center;
+  }
+  .fortune-money { font-size: 20px; font-weight: 800; color: #b83227; }
+  .fortune-poem { font-family: 'Playfair Display', serif; font-size: 13.5px; font-style: italic; color: #3a2315; margin-top: 4px; line-height: 1.45; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag">Tết Nguyên Đán • Lụa Gấm Đỏ &amp; Ép Kim</span>
+    <h1>Cây Mai Hái Lộc &amp; Lì Xì 3D</h1>
+    <p id="lixiIntro">Bấm hái 1 bao lì xì gấm đỏ trên cây mai vàng để nhận quẻ thơ chúc Tết và lộc đầu xuân!</p>
+    <div class="fortune-box">
+      <div class="fortune-money" id="luckMoney">Chưa hái lộc</div>
+      <div class="fortune-poem" id="luckPoem">"Xuân sang mai nở rộ — Bấm nút Hái Lộc để mở quẻ đầu năm!"</div>
+    </div>
+    <div class="field" style="margin-top:10px;">
+      <label><span>Tên người gửi lì xì (tạo link gửi Zalo)</span></label>
+      <input type="text" id="inSender" value="Gia Đình Minh">
+    </div>
+    <button class="btn primary" id="btnShareLixi" style="width:100%;">Tạo Link Gửi Lì Xì Zalo</button>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn accent" id="btnPickLuck">🧧 Hái Lộc Ngẫu Nhiên!</button>
+    <button class="btn" data-env="0">Bao #1</button>
+    <button class="btn" data-env="1">Bao #2</button>
+    <button class="btn" data-env="2">Bao #3</button>
+    <button class="btn" data-env="3">Bao #4</button>
+    <button class="btn" data-env="4">Bao #5</button>
+    <button class="btn" data-env="5">Bao #6</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./14-lixi.js"></script>
+</body>
+</html>

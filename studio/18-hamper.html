@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Hộp Quà Tết Biết Nói — QR Gift Hamper 3D</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #a82b23; }
+  .gift-note-card {
+    margin-top: 8px; padding: 9px 11px; border-radius: 8px;
+    background: rgba(214, 164, 71, 0.14); border: 1.5px dashed #c48e30;
+    font-size: 12px; font-style: italic; color: #5c3a14;
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag gold">Hộp Quà Tết QR • Lụa Đỏ &amp; Đặc Sản Việt</span>
+    <h1 id="giftTitle">Hộp Quà Tết Ngũ Phúc Sum Vầy</h1>
+    <p id="giftDesc">Quét mã QR trong hộp quà để nghe câu chuyện nguồn gốc của 4 đặc sản vùng miền và lời nhắn riêng từ người tặng.</p>
+    <div class="gift-note-card" id="giftNoteOut">"Kính biếu Gia đình năm mới An Khang — Đủ đầy vị Tết Việt!"</div>
+    <div class="field" style="margin-top:9px;">
+      <label><span>Lời nhắn riêng trên thiệp hộp quà</span></label>
+      <input type="text" id="inGiftNote" value="Kính biếu Gia đình năm mới An Khang — Đủ đầy vị Tết Việt!">
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Xuất xứ</div><div class="v" id="giftOrig">4 Vùng Miền</div></div>
+      <div class="stat"><div class="k">Hộp quà</div><div class="v hot">100% Việt</div></div>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn active" data-gift="all">Toàn Hộp Quà</button>
+    <button class="btn" data-gift="tea">Trà Shan Tuyết</button>
+    <button class="btn" data-gift="coffee">Cà Phê Cầu Đất</button>
+    <button class="btn" data-gift="jam">Mứt Gừng Huế</button>
+    <button class="btn" data-gift="cashew">Hạt Điều Bình Phước</button>
+    <button class="btn accent" id="btnFoldBox">Mở / Đóng Hộp Quà 3D</button>
+  </div>
+
+  <script type="module" src="./18-hamper.js"></script>
+</body>
+</html>

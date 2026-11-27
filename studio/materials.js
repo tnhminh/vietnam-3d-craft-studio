@@ -154,6 +154,12 @@ export function mountStudioNav(activeId) {
     { id: '11', href: './11-manual.html', label: '11. Lắp Ráp' },
     { id: '12', href: './12-language.html', label: '12. Ngoại Ngữ' },
     { id: '13', href: './13-family.html', label: '13. Gia Phả' },
+    { id: '14', href: './14-lixi.html', label: '14. Lì Xì' },
+    { id: '15', href: './15-ongdo.html', label: '15. Ông Đồ' },
+    { id: '16', href: './16-yearreview.html', label: '16. Tổng Kết Năm' },
+    { id: '17', href: './17-corp-tet.html', label: '17. Thiệp DN' },
+    { id: '18', href: './18-hamper.html', label: '18. Hộp Quà Tết' },
+    { id: '19', href: './19-banhchung.html', label: '19. Bánh Chưng' },
   ];
   const nav = document.createElement('nav');
   nav.className = 'studio-nav';

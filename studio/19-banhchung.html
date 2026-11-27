@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19. Mini-Game Gói Bánh Chưng 3D &amp; Săn Voucher Tết</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css">
+<style>
+  body { background: #d4bc96; }
+  .voucher-win {
+    margin-top: 9px; padding: 10px 12px; border-radius: 9px; display: none;
+    background: rgba(184, 50, 39, 0.12); border: 1.5px dashed #b83227;
+    justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .voucher-win.open { display: flex; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+  <div class="panel stitched hud-card">
+    <span class="tag">Mini-Game Tết • Vải Nỉ &amp; Tre Đan</span>
+    <h1 id="bcTitle">Gói Bánh Chưng Chuẩn Vị Tết</h1>
+    <p id="bcDesc">Bấm chọn đủ 5 nguyên liệu theo đúng thứ tự từ ngoài vào trong (1 → 5) trên mẹt tre để gói xong chiếc bánh chưng vuông và nhận Voucher Tết!</p>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Tiến độ gói bánh</div><div class="v hot" id="bcProg">0 / 5</div></div>
+      <div class="stat"><div class="k">Bước tiếp theo</div><div class="v" id="bcNext">1. Lá Dong</div></div>
+    </div>
+    <div class="voucher-win" id="voucherWin">
+      <span style="font-size:12px;">🎉 Mã lộc 25%: <strong>TET2027</strong></span>
+      <button class="btn accent" id="btnCopyTet" style="padding:5px 9px;font-size:11px;">Lưu mã</button>
+    </div>
+  </div>
+
+  <div class="panel dock">
+    <button class="btn" data-ing="1">1. Lá Dong Xanh</button>
+    <button class="btn" data-ing="2">2. Gạo Nếp Thơm</button>
+    <button class="btn" data-ing="3">3. Đậu Xanh Bùi</button>
+    <button class="btn" data-ing="4">4. Thịt Ba Chỉ</button>
+    <button class="btn" data-ing="5">5. Gói &amp; Buộc Lạt</button>
+    <button class="btn primary" id="btnResetBc">Gói Lại Chiếc Mới</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./19-banhchung.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Vietnam 3D Craft Studio
 
-Bộ sưu tập **16 trải nghiệm Web 3D & Mini-Game tương tác theo phong cách thủ công (Pop-Up Craft)** chạy trực tiếp trên trình duyệt bằng **Three.js + HTML5 Canvas procedural** (không cần file model 3D hay ảnh nặng).
+Bộ sưu tập **22 trải nghiệm Web 3D & Mini-Game tương tác theo phong cách thủ công (Pop-Up Craft)** chạy trực tiếp trên trình duyệt bằng **Three.js + HTML5 Canvas procedural** (không cần file model 3D hay ảnh nặng).
 
 👉 **Live Demo (GitHub Pages):** https://tnhminh.github.io/vietnam-3d-craft-studio/
 
@@ -25,6 +25,14 @@ Bộ sưu tập **16 trải nghiệm Web 3D & Mini-Game tương tác theo phong 
 11. **Nội Thất • Hướng Dẫn Lắp Ráp 3D** (`studio/11-manual.html`) — Giấy kỹ thuật & gỗ ép, lắp ghế gỗ 5 bước + thanh tách rời khớp nối.
 12. **Giáo Dục • Học Ngoại Ngữ Theo Bối Cảnh 3D** (`studio/12-language.html`) — Căn phòng vải nỉ 3D học tiếng Anh / Nhật / Hàn kèm giọng đọc phát âm.
 13. **Gia Đình • Cây Gia Phả & Sách Kỷ Niệm 3D** (`studio/13-family.html`) — Album vải lanh cổ với cây gia phả 3 đời, 4 khung ảnh sepia & thêm kỷ niệm mới.
+
+### 3. Bộ Sưu Tập Tết Nguyên Đán (`studio/14–19`)
+14. **Lì Xì 3D & Cây Mai Hái Lộc** (`studio/14-lixi.html`) — Lụa gấm đỏ & ép kim, hái bao lì xì gieo quẻ thơ chúc Tết, pháo hoa giấy & tạo link gửi Zalo.
+15. **Phố Ông Đồ 3D — Xin Chữ Đầu Năm** (`studio/15-ongdo.html`) — Giấy dó đỏ & tre nứa, xin chữ thư pháp (An/Lộc/Phúc/Tài/Tâm/Đạt) & tải hình nền PNG.
+16. **Sách 3D "Tổng Kết Một Năm 2026"** (`studio/16-yearreview.html`) — Vải nỉ 4 mùa Xuân–Hạ–Thu–Đông quanh Ngôi Sao Điều Ước 2027 phát sáng.
+17. **Thiệp Chúc Tết 3D Doanh Nghiệp (B2B)** (`studio/17-corp-tet.html`) — Giấy Ivory & ép kim, tùy biến thương hiệu, lời chúc CEO & màu nhận diện.
+18. **Hộp Quà Tết Biết Nói (QR Gift Hamper)** (`studio/18-hamper.html`) — Lụa đỏ & 4 hộp đặc sản vùng miền (Trà Shan Tuyết, Cà Phê Cầu Đất, Mứt Gừng Huế, Hạt Điều Bình Phước).
+19. **Mini-Game Gói Bánh Chưng 3D & Săn Voucher** (`studio/19-banhchung.html`) — Gói bánh theo 5 bước truyền thống bên nồi bánh bốc khói & mở khóa mã `TET2027`.
 
 ## Chạy Local
 
