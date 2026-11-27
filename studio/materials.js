@@ -44,12 +44,12 @@ export function burlapKraftTextures(renderer, color = '#e9dbc3', { seed = 11 } =
     }
   }
   g.putImageData(img, 0, 0);
-  // Recycled kraft specks
-  for (let i = 0; i < 420; i++) {
-    g.fillStyle = r() < 0.65 ? 'rgba(84,54,28,0.22)' : 'rgba(255,244,225,0.2)';
-    g.fillRect(r() * size, r() * size, 1 + r() * 2.5, 1 + r() * 1.5);
+  // Recycled kraft specks + warm organic fibre strands
+  for (let i = 0; i < 460; i++) {
+    g.fillStyle = r() < 0.65 ? 'rgba(84,54,28,0.25)' : 'rgba(255,244,225,0.22)';
+    g.fillRect(r() * size, r() * size, 1 + r() * 2.6, 1 + r() * 1.6);
   }
-  return wrapTextures(renderer, c, { unitsPerTile: 4.5, normalStrength: 5.2 });
+  return wrapTextures(renderer, c, { unitsPerTile: 4.5, normalStrength: 5.5 });
 }
 
 /** 2. Crisp Architectural Ivory / Museum Cardstock (Real Estate & ESG) */
@@ -98,7 +98,12 @@ export function silkBrocadeTextures(renderer, color = '#f6efe2', { seed = 43 } =
     }
   }
   g.putImageData(img, 0, 0);
-  return wrapTextures(renderer, c, { unitsPerTile: 3.6, normalStrength: 3.4 });
+  // Subtle shimmering gold-foil micro-flecks woven into brocade silk
+  for (let i = 0; i < 240; i++) {
+    g.fillStyle = r() < 0.6 ? 'rgba(246, 212, 118, 0.24)' : 'rgba(255, 250, 236, 0.16)';
+    g.fillRect(r() * size, r() * size, 1.5 + r() * 1.8, 1.5);
+  }
+  return wrapTextures(renderer, c, { unitsPerTile: 3.6, normalStrength: 4.2 });
 }
 
 /** Shared drawing helpers inside printCard(P) */
@@ -165,4 +170,59 @@ export function mountStudioNav(activeId) {
   nav.className = 'studio-nav';
   nav.innerHTML = items.map((it) => `<a href="${it.href}" class="${it.id === activeId ? 'active' : ''}">${it.label}</a>`).join('');
   document.body.appendChild(nav);
+
+  // Smooth silk reveal curtain while WebGL textures compile
+  const curtain = document.createElement('div');
+  curtain.className = 'studio-curtain';
+  document.body.appendChild(curtain);
+  setTimeout(() => curtain.classList.add('fade-out'), 360);
+  setTimeout(() => curtain.remove(), 980);
+
+  // Global Luxury Studio Toolbar (Cinema Mode / Auto-Orbit / PNG Snapshot)
+  const tools = document.createElement('div');
+  tools.className = 'studio-tools';
+  tools.innerHTML = `
+    <button class="tool-btn" id="toolCinema" title="Ẩn giao diện để thưởng thức 3D toàn màn hình">🎬 Điện ảnh</button>
+    <button class="tool-btn" id="toolOrbit" title="Tự động xoay nhẹ góc máy bảo tàng">🔄 Tự xoay</button>
+    <button class="tool-btn gold" id="toolSnap" title="Chụp ảnh chất lượng cao PNG">📸 Chụp ảnh</button>
+  `;
+  document.body.appendChild(tools);
+  tools.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+  const showToolToast = (msg) => {
+    let t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  };
+
+  const btnCinema = tools.querySelector('#toolCinema');
+  btnCinema.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const on = document.body.classList.toggle('cinema-mode');
+    btnCinema.classList.toggle('active', on);
+    btnCinema.textContent = on ? '👁 Hiện UI' : '🎬 Điện ảnh';
+  });
+
+  const btnOrbit = tools.querySelector('#toolOrbit');
+  btnOrbit.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const h = window.__studioHarness;
+    if (!h) return;
+    h.autoOrbit = !h.autoOrbit;
+    btnOrbit.classList.toggle('active', h.autoOrbit);
+    showToolToast(h.autoOrbit ? 'Đã bật xoay tự động 3D!' : 'Đã tắt xoay tự động.');
+  });
+
+  tools.querySelector('#toolSnap').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const canvas = document.querySelector('canvas');
+    if (!canvas) return;
+    const a = document.createElement('a');
+    a.download = `vietnam-3d-craft-${activeId || 'scene'}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    showToolToast('Đã xuất ảnh nghệ thuật 3D (PNG)!');
+  });
 }

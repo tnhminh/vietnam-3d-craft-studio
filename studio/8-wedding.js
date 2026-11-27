@@ -120,6 +120,7 @@ function tossPetals() {
 
 const life = createLife({ scene: H.scene, camera: H.camera, heroHeight: 3.6, seed: 88, wind: [0.35, 0.15], box: { w: 34, d: 28, h: 11 } });
 life.fallers({ count: 20, colors: [C.blush, '#fff8f0', C.gold] });
+life.motes({ count: 18, color: '#ffe588' });
 
 H.onStep((t, dt) => {
   life.update(dt, H.target);
@@ -153,6 +154,22 @@ H.onStep((t, dt) => {
 })();
 
 H.start();
+
+// Live ticking countdown to Wedding Day (2026-12-20 18:00 ICT)
+const wedDate = new Date('2026-12-20T18:00:00+07:00').getTime();
+function tickCountdown() {
+  const diff = Math.max(0, wedDate - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('daysLeft').textContent = `${d}d ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+document.querySelector('.hud-card').addEventListener('pointerdown', (e) => e.stopPropagation());
+document.querySelector('.dock').addEventListener('pointerdown', (e) => e.stopPropagation());
 
 let rsvpCount = 128;
 document.getElementById('inCouple').addEventListener('input', (e) => {

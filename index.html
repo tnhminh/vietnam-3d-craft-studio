@@ -3,314 +3,520 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vietnam 3D Craft Studio — Bạch Đằng Vải, Bộ Sưu Tập Tết &amp; 13 Ứng Dụng 3D</title>
+<title>Vietnam 3D Craft Studio — High-Budget 3D Pop-Up Web Showcase</title>
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./studio/" } }</script>
 <style>
   :root {
     --bg: #efe7d8;
     --card: #faf5ea;
     --ink: #241c15;
     --muted: #645342;
-    --teal: #1f4b57;
+    --teal: #183a45;
     --accent: #b83c2a;
-    --gold: #cf9635;
+    --gold: #d49d3b;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0; min-height: 100vh;
     background:
       repeating-linear-gradient(0deg, rgba(100,78,52,0.025) 0 2px, transparent 2px 6px),
       repeating-linear-gradient(90deg, rgba(100,78,52,0.025) 0 2px, transparent 2px 6px),
-      radial-gradient(circle at 20% 0%, #f8f2e6, #e6dbc5);
+      #ebe2d0;
     font-family: 'Be Vietnam Pro', system-ui, sans-serif;
     color: var(--ink);
-    padding: 40px 20px 68px;
   }
-  .wrap { max-width: 1140px; margin: 0 auto; }
-  header { text-align: center; max-width: 760px; margin: 0 auto 36px; }
-  .eyebrow {
-    display: inline-block; background: var(--accent); color: #fff8ea;
-    font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-    padding: 4px 12px; border-radius: 99px; border: 1.5px dashed rgba(248,220,145,0.75);
-  }
-  h1 {
-    margin: 12px 0 10px;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(28px, 4.5vw, 44px); line-height: 1.15; color: var(--teal);
-  }
-  header p { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--muted); }
 
+  /* ---- Full-Bleed Live 3D Hero Stage ---- */
+  .hero {
+    position: relative;
+    height: 76vh; min-height: 540px; max-height: 760px;
+    overflow: hidden;
+    background: #22353d;
+    display: flex; align-items: flex-end;
+    border-bottom: 3px solid var(--gold);
+  }
+  #heroCanvas {
+    position: absolute; inset: 0; z-index: 1;
+  }
+  #heroCanvas canvas { display: block; width: 100%; height: 100%; }
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgba(20, 32, 38, 0.88) 0%, rgba(20, 32, 38, 0.62) 44%, rgba(20, 32, 38, 0.12) 100%),
+                linear-gradient(0deg, rgba(20, 32, 38, 0.85) 0%, transparent 45%);
+  }
+  .hero-content {
+    position: relative; z-index: 5;
+    width: 100%; max-width: 1160px; margin: 0 auto;
+    padding: 36px 24px 40px;
+    color: #fbf4e6;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(184, 60, 42, 0.92); color: #fff6e2;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    padding: 5px 13px; border-radius: 99px;
+    border: 1.5px dashed rgba(245, 206, 120, 0.85);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 5vw, 56px); line-height: 1.08;
+    color: #fff8ea;
+    text-shadow: 0 4px 20px rgba(10, 14, 18, 0.45);
+  }
+  .hero p {
+    margin: 0 0 20px; max-width: 590px;
+    font-size: 14.5px; line-height: 1.65; color: rgba(250, 242, 226, 0.9);
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .cta {
+    text-decoration: none; font-size: 13px; font-weight: 700;
+    padding: 11px 20px; border-radius: 99px; transition: all 0.18s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .cta.primary { background: var(--gold); color: #20160d; box-shadow: 0 6px 20px rgba(212, 157, 59, 0.35); }
+  .cta.primary:hover { transform: translateY(-2px); background: #e8b44f; }
+  .cta.ghost { background: rgba(255, 248, 232, 0.14); color: #fff8ea; border: 1.5px solid rgba(255, 248, 232, 0.45); backdrop-filter: blur(6px); }
+  .cta.ghost:hover { background: rgba(255, 248, 232, 0.24); }
+
+  .metrics-strip {
+    display: flex; flex-wrap: wrap; gap: 22px;
+    padding-top: 16px; border-top: 1px dashed rgba(245, 224, 178, 0.32);
+  }
+  .metric strong { display: block; font-size: 20px; font-weight: 800; color: var(--gold); }
+  .metric span { font-size: 11.5px; color: rgba(250, 242, 226, 0.78); }
+
+  /* ---- Sticky Category Filter Bar ---- */
+  .filter-wrap {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(243, 235, 220, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(110, 82, 54, 0.2);
+    padding: 12px 20px;
+  }
+  .filter-bar {
+    max-width: 1160px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .f-pill {
+    appearance: none; cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 7px 14px; border-radius: 99px;
+    border: 1.5px solid rgba(105, 82, 56, 0.32);
+    background: #faf5ea; color: var(--ink);
+    transition: all 0.16s ease;
+  }
+  .f-pill:hover { background: #fffdf8; transform: translateY(-1px); }
+  .f-pill.active { background: var(--teal); color: #fff8ea; border-color: var(--teal); }
+  .filter-note { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  /* ---- Showcase Gallery Grid ---- */
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 72px; }
   .sec-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    margin: 34px 0 16px; border-bottom: 1.5px dashed rgba(105, 82, 56, 0.35); padding-bottom: 8px;
+    margin: 30px 0 16px; border-bottom: 1.5px dashed rgba(105, 82, 56, 0.35); padding-bottom: 8px;
   }
-  .sec-head h2 {
-    margin: 0; font-family: 'Playfair Display', serif; font-size: 24px; color: var(--teal);
-  }
-  .sec-head span { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .sec-head h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: 24px; color: var(--teal); }
+  .sec-head span { font-size: 12px; font-weight: 700; color: var(--accent); }
 
-  /* Featured Flagship Banner (Trận Bạch Đằng 938) */
-  .flagship-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;
   }
   .card {
     text-decoration: none; color: inherit;
     background: var(--card);
-    border: 1.5px solid rgba(105, 82, 56, 0.32);
-    border-radius: 14px;
-    padding: 20px 22px 18px;
-    box-shadow: 0 10px 26px rgba(34, 24, 14, 0.09);
+    border: 1.5px solid rgba(105, 82, 56, 0.3);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(34, 24, 14, 0.08);
     position: relative;
     display: flex; flex-direction: column;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .card.featured {
-    background: linear-gradient(155deg, #fbf6ea, #efe4ce);
-    border-color: rgba(184, 60, 42, 0.42);
-  }
-  .card::after {
-    content: ""; position: absolute; inset: 6px;
-    border: 1.5px dashed rgba(154, 118, 78, 0.4); border-radius: 9px; pointer-events: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgba(31, 75, 87, 0.18);
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(24, 58, 69, 0.2);
     border-color: var(--teal);
   }
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .card.is-hidden { display: none; }
+
+  /* Bespoke Tactile Material Preview Header on Every Card */
+  .card-art {
+    height: 76px; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; overflow: hidden;
+    border-bottom: 1.5px dashed rgba(255, 248, 232, 0.45);
+  }
+  .art-indigo {
+    background: repeating-linear-gradient(45deg, rgba(255,248,230,0.06) 0 4px, transparent 4px 10px),
+                linear-gradient(135deg, #1d414f, #2d6273);
+  }
+  .art-tet {
+    background: radial-gradient(circle at 82% 30%, rgba(245,204,88,0.42), transparent 45%),
+                linear-gradient(135deg, #b82f23, #881c14);
+  }
+  .art-kraft {
+    background: repeating-linear-gradient(90deg, rgba(60,34,12,0.07) 0 2px, transparent 2px 6px),
+                linear-gradient(135deg, #b89162, #8e673e);
+  }
+  .art-ivory {
+    background: repeating-linear-gradient(0deg, rgba(31,75,87,0.08) 0 1px, transparent 1px 14px),
+                repeating-linear-gradient(90deg, rgba(31,75,87,0.08) 0 1px, transparent 1px 14px),
+                linear-gradient(135deg, #dfe6e4, #c5d1cf);
+  }
+  .art-felt {
+    background: radial-gradient(circle at 18% 70%, rgba(255,250,238,0.22), transparent 50%),
+                linear-gradient(135deg, #5d8654, #3d6338);
+  }
+  .art-brocade {
+    background: repeating-linear-gradient(60deg, rgba(240,192,76,0.16) 0 6px, transparent 6px 14px),
+                linear-gradient(135deg, #244b5e, #183240);
+  }
+  .art-sepia {
+    background: repeating-linear-gradient(0deg, rgba(84,54,28,0.08) 0 2px, transparent 2px 6px),
+                linear-gradient(135deg, #9c7954, #735336);
+  }
+
   .num {
-    min-width: 30px; height: 30px; padding: 0 9px; border-radius: 8px;
-    display: grid; place-items: center;
-    font-weight: 800; font-size: 12px; color: #fff8ea;
+    min-width: 34px; height: 34px; padding: 0 10px; border-radius: 10px;
+    display: grid; place-items: center; font-weight: 800; font-size: 12.5px;
+    background: rgba(255, 250, 238, 0.94); color: #241c15;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
   .mat {
-    font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
-    background: rgba(31, 75, 87, 0.09); color: var(--teal);
-    border: 1px dashed rgba(31, 75, 87, 0.35);
+    font-size: 10.8px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+    background: rgba(20, 28, 32, 0.56); color: #fff8ea;
+    border: 1px dashed rgba(255, 245, 214, 0.65);
+    backdrop-filter: blur(4px);
   }
-  .card h3 {
-    margin: 0 0 8px; font-family: 'Playfair Display', serif; font-size: 19.5px; color: var(--teal); line-height: 1.25;
-  }
-  .card p { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: #443628; flex: 1; }
-  .features { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+  .art-ivory .mat { background: rgba(24, 58, 69, 0.85); }
+
+  .card-body { padding: 16px 20px 18px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { margin: 0 0 8px; font-family: 'Playfair Display', serif; font-size: 19px; color: var(--teal); line-height: 1.25; }
+  .card p { margin: 0 0 14px; font-size: 12.8px; line-height: 1.56; color: #443628; flex: 1; }
+  .features { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 13px; }
   .features span {
-    font-size: 10.8px; font-weight: 600; color: var(--muted);
+    font-size: 10.6px; font-weight: 600; color: var(--muted);
     background: rgba(140, 112, 78, 0.11); padding: 3px 8px; border-radius: 5px;
   }
   .launch { font-size: 12.5px; font-weight: 800; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
 
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px;
-  }
-  footer { text-align: center; margin-top: 44px; font-size: 12.5px; color: var(--muted); }
+  footer { text-align: center; margin-top: 46px; font-size: 12.5px; color: var(--muted); }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="eyebrow">3D Pop-Up Craft Web Studio • 22 Trải Nghiệm Tương Tác</span>
+  <section class="hero">
+    <div id="heroCanvas"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <span class="eyebrow">High-Budget 3D Pop-Up Web Studio • 22 Trải Nghiệm Tương Tác</span>
       <h1>Vietnam 3D Craft Studio</h1>
-      <p>Bộ sưu tập <strong>22 ứng dụng web &amp; mini-game 3D thủ công</strong> chạy 100% trên trình duyệt bằng Three.js + Canvas procedural — không cần model 3D hay ảnh nặng, biến hóa từ <strong>vải chàm khâu tay, lụa gấm Tết, bao bố kraft, giấy kiến trúc ivory, vải nỉ</strong> tới <strong>lụa thổ cẩm &amp; album gia phả</strong>.</p>
-    </header>
+      <p>Hệ sinh thái <strong>22 ứng dụng Web 3D &amp; Mini-Game thủ công</strong> dựng hoàn toàn bằng Three.js + Canvas procedural — kết nối lịch sử Việt Nam, mùa Tết Nguyên Đán, F&amp;B, Bất động sản, Giáo dục và Thương mại điện tử trên một nền tảng siêu nhẹ.</p>
+      <div class="hero-ctas">
+        <a class="cta primary" href="./bach-dang/index.html">Khám Phá Trận Bạch Đằng 3D →</a>
+        <a class="cta ghost" href="#tet-collection">Xem Bộ Sưu Tập Tết 2027 (6 Bản)</a>
+        <a class="cta ghost" href="#all-demos">Xem Toàn Bộ 22 Demo ↓</a>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric"><strong>22 Trải Nghiệm</strong><span>Lịch sử • Tết • Đa ngành</span></div>
+        <div class="metric"><strong>0 MB Model</strong><span>100% Procedural WebGL</span></div>
+        <div class="metric"><strong>60 FPS Mượt</strong><span>Tilt-Shift + PCSS Shadows</span></div>
+        <div class="metric"><strong>5 Chất Liệu</strong><span>Vải • Lụa • Kraft • Ivory • Nỉ</span></div>
+      </div>
+    </div>
+  </section>
 
-    <div class="sec-head">
+  <div class="filter-wrap" id="all-demos">
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <button class="f-pill active" data-filter="all">Tất cả (22)</button>
+        <button class="f-pill" data-filter="history">Lịch Sử Bạch Đằng (3)</button>
+        <button class="f-pill" data-filter="tet">Tết Nguyên Đán (6)</button>
+        <button class="f-pill" data-filter="b2b">Doanh Nghiệp &amp; B2B (6)</button>
+        <button class="f-pill" data-filter="life">Giáo Dục &amp; Đời Sống (7)</button>
+      </div>
+      <div class="filter-note" id="filterStatus">Đang hiển thị 22 / 22 trải nghiệm 3D</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- SECTION 1: BẠCH ĐẰNG 938 -->
+    <div class="sec-head" data-sec="history">
       <h2>Bộ Tác Phẩm Điểm Nhấn: Trận Bạch Đằng 938 (Chất Liệu Vải)</h2>
       <span>3 chế độ trải nghiệm lịch sử Việt Nam</span>
     </div>
-    <section class="flagship-grid">
-      <a class="card featured" href="./bach-dang/index.html">
-        <div class="card-top"><span class="num" style="background:#b83c2a;">BĐ 1</span><span class="mat">Vải Chàm & Chỉ Thêu</span></div>
-        <h3>Tranh Vải Nổi 3D — Khám Phá Tự Do</h3>
-        <p>Mô hình 3D sông Bạch Đằng khâu đắp bằng vải lanh & sóng Sashiko. Chuyển 3 hồi thủy triều, xoay 5 góc máy, gấp/mở tranh pop-up & đổi 3 ánh sáng.</p>
-        <div class="features"><span>3 hồi thủy triều</span><span>Gấp/mở pop-up</span><span>5 góc máy</span></div>
-        <span class="launch">Mở Tranh 3D Tự Do →</span>
+    <section class="grid">
+      <a class="card" data-cat="history" href="./bach-dang/index.html">
+        <div class="card-art art-indigo"><span class="num">BĐ 1</span><span class="mat">Vải Chàm &amp; Chỉ Thêu</span></div>
+        <div class="card-body">
+          <h3>Tranh Vải Nổi 3D — Khám Phá Tự Do</h3>
+          <p>Mô hình 3D sông Bạch Đằng khâu đắp bằng vải lanh &amp; sóng Sashiko. Chuyển 3 hồi thủy triều, xoay 5 góc máy, gấp/mở tranh pop-up &amp; đổi 3 ánh sáng.</p>
+          <div class="features"><span>3 hồi thủy triều</span><span>Gấp/mở pop-up</span><span>5 góc máy</span></div>
+          <span class="launch">Mở Tranh 3D Tự Do →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./bach-dang/scrollytelling.html">
-        <div class="card-top"><span class="num" style="background:#1f4b57;">BĐ 2</span><span class="mat">Web Scrollytelling</span></div>
-        <h3>Kể Chuyện Cuộn Trang & Soi Hiện Vật</h3>
-        <p>Cuộn chuột qua 6 chương để camera 3D tự lướt từ bãi cọc bịt sắt đến tổng phản công rực lửa; bấm soi từng hiện vật lịch sử & bật âm thanh trống trận.</p>
-        <div class="features"><span>6 chương cuộn trang</span><span>Soi hiện vật 3D</span><span>Trống trận Web Audio</span></div>
-        <span class="launch">Mở Web Scrollytelling →</span>
+      <a class="card" data-cat="history" href="./bach-dang/scrollytelling.html">
+        <div class="card-art art-indigo"><span class="num">BĐ 2</span><span class="mat">Web Scrollytelling</span></div>
+        <div class="card-body">
+          <h3>Kể Chuyện Cuộn Trang &amp; Soi Hiện Vật</h3>
+          <p>Cuộn chuột qua 6 chương để camera 3D tự lướt từ bãi cọc bịt sắt đến tổng phản công rực lửa; bấm soi từng hiện vật lịch sử &amp; bật âm thanh trống trận.</p>
+          <div class="features"><span>6 chương cuộn trang</span><span>Soi hiện vật 3D</span><span>Trống trận Web Audio</span></div>
+          <span class="launch">Mở Web Scrollytelling →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./bach-dang/game.html">
-        <div class="card-top"><span class="num" style="background:#a86b24;">BĐ 3</span><span class="mat">Mini-Game Chiến Thuật</span></div>
-        <h3>Mini-Game: Cắm Cọc – Nhử Địch</h3>
-        <p>Tự tay click cắm 10 cụm cọc bịt sắt lúc triều rút, lái thuyền nhẹ Đại Việt nhử 5 chiến thuyền Nam Hán khi triều dâng, rồi phất cờ tổng phản công!</p>
-        <div class="features"><span>Tự cắm 30 cọc sắt</span><span>Lái thuyền nhử địch</span><span>Chấm điểm chiến công</span></div>
-        <span class="launch">Chơi Mini-Game Ngay →</span>
+      <a class="card" data-cat="history" href="./bach-dang/game.html">
+        <div class="card-art art-indigo"><span class="num">BĐ 3</span><span class="mat">Mini-Game Chiến Thuật</span></div>
+        <div class="card-body">
+          <h3>Mini-Game: Cắm Cọc – Nhử Địch</h3>
+          <p>Tự tay click cắm 10 cụm cọc bịt sắt lúc triều rút, lái thuyền nhẹ Đại Việt nhử 5 chiến thuyền Nam Hán khi triều dâng, rồi phất cờ tổng phản công!</p>
+          <div class="features"><span>Tự cắm 30 cọc sắt</span><span>Lái thuyền nhử địch</span><span>Chấm điểm chiến công</span></div>
+          <span class="launch">Chơi Mini-Game Ngay →</span>
+        </div>
       </a>
     </section>
 
-    <div class="sec-head">
+    <!-- SECTION 2: TẾT NGUYÊN ĐÁN -->
+    <div class="sec-head" id="tet-collection" data-sec="tet">
       <h2>Bộ Sưu Tập Tết Nguyên Đán 2027 (6 Trải Nghiệm Viral &amp; B2B)</h2>
       <span>Lì Xì 3D • Phố Ông Đồ • Tổng Kết Năm • Thiệp Doanh Nghiệp • Hộp Quà QR • Gói Bánh Chưng</span>
     </div>
     <section class="grid">
-      <a class="card featured" href="./studio/14-lixi.html">
-        <div class="card-top"><span class="num" style="background:#c43225;">14</span><span class="mat">Lụa Gấm Đỏ &amp; Ép Kim</span></div>
-        <h3>Tết • Lì Xì 3D &amp; Cây Mai Hái Lộc</h3>
-        <p>Bấm hái bao lì xì gấm đỏ trên cây mai vàng để nhận quẻ thơ chúc Tết, pháo hoa giấy 3D &amp; tạo link gửi lì xì Zalo.</p>
-        <div class="features"><span>6 bao lì xì 3D</span><span>Quẻ thơ đầu năm</span><span>Link gửi Zalo</span></div>
-        <span class="launch">Hái Lộc Đầu Xuân →</span>
+      <a class="card" data-cat="tet" href="./studio/14-lixi.html">
+        <div class="card-art art-tet"><span class="num">14</span><span class="mat">Lụa Gấm Đỏ &amp; Ép Kim</span></div>
+        <div class="card-body">
+          <h3>Tết • Lì Xì 3D &amp; Cây Mai Hái Lộc</h3>
+          <p>Bấm hái bao lì xì gấm đỏ trên cây mai vàng để nhận quẻ thơ chúc Tết, pháo hoa giấy 3D &amp; tạo link gửi lì xì Zalo.</p>
+          <div class="features"><span>6 bao lì xì 3D</span><span>Quẻ thơ đầu năm</span><span>Link gửi Zalo</span></div>
+          <span class="launch">Hái Lộc Đầu Xuân →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./studio/15-ongdo.html">
-        <div class="card-top"><span class="num" style="background:#b84528;">15</span><span class="mat">Giấy Dó Đỏ &amp; Tre Nứa</span></div>
-        <h3>Tết • Phố Ông Đồ 3D — Xin Chữ Đầu Năm</h3>
-        <p>Chọn chữ cầu may (AN, LỘC, PHÚC, TÀI, TÂM, ĐẠT) hiện lên tờ giấy điều 3D giữa gian tre nứa &amp; tải ảnh thư pháp PNG làm hình nền.</p>
-        <div class="features"><span>6 chữ thư pháp</span><span>Cây đào Nhật Tân</span><span>Tải ảnh PNG</span></div>
-        <span class="launch">Xin Chữ Ông Đồ →</span>
+      <a class="card" data-cat="tet" href="./studio/15-ongdo.html">
+        <div class="card-art art-kraft"><span class="num">15</span><span class="mat">Giấy Dó Đỏ &amp; Tre Nứa</span></div>
+        <div class="card-body">
+          <h3>Tết • Phố Ông Đồ 3D — Xin Chữ Đầu Năm</h3>
+          <p>Chọn chữ cầu may (AN, LỘC, PHÚC, TÀI, TÂM, ĐẠT) hiện lên tờ giấy điều 3D giữa gian tre nứa &amp; tải ảnh thư pháp PNG làm hình nền.</p>
+          <div class="features"><span>6 chữ thư pháp</span><span>Cây đào Nhật Tân</span><span>Tải ảnh PNG</span></div>
+          <span class="launch">Xin Chữ Ông Đồ →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./studio/16-yearreview.html">
-        <div class="card-top"><span class="num" style="background:#c98a2c;">16</span><span class="mat">Sách 4 Mùa Vải Nỉ</span></div>
-        <h3>Tết • Sách 3D Tổng Kết Năm 2026</h3>
-        <p>Khám phá 4 góc Xuân – Hạ – Thu – Đông trong cuốn sách pop-up &amp; thắp sáng Ngôi Sao Điều Ước 2027 rực rỡ giữa đêm giao thừa.</p>
-        <div class="features"><span>4 mùa kỷ niệm</span><span>Thắp sao 2027</span><span>Chế độ đêm sao</span></div>
-        <span class="launch">Mở Sách Tổng Kết →</span>
+      <a class="card" data-cat="tet" href="./studio/16-yearreview.html">
+        <div class="card-art art-felt"><span class="num">16</span><span class="mat">Sách 4 Mùa Vải Nỉ</span></div>
+        <div class="card-body">
+          <h3>Tết • Sách 3D Tổng Kết Năm 2026</h3>
+          <p>Khám phá 4 góc Xuân – Hạ – Thu – Đông trong cuốn sách pop-up &amp; thắp sáng Ngôi Sao Điều Ước 2027 rực rỡ giữa đêm giao thừa.</p>
+          <div class="features"><span>4 mùa kỷ niệm</span><span>Thắp sao 2027</span><span>Chế độ đêm sao</span></div>
+          <span class="launch">Mở Sách Tổng Kết →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./studio/17-corp-tet.html">
-        <div class="card-top"><span class="num" style="background:#1f4b57;">17</span><span class="mat">B2B Ivory &amp; Ép Kim</span></div>
-        <h3>Tết Doanh Nghiệp • Thiệp Tri Ân White-Label</h3>
-        <p>Thiệp Tết 3D dành cho công ty gửi đối tác: tùy chỉnh tên thương hiệu, thông điệp CEO, đổi 3 bảng màu nhận diện &amp; xuất link chia sẻ.</p>
-        <div class="features"><span>Tùy biến thương hiệu</span><span>3 bảng màu B2B</span><span>Tạo link đối tác</span></div>
-        <span class="launch">Tùy Chỉnh Thiệp DN →</span>
+      <a class="card" data-cat="tet b2b" href="./studio/17-corp-tet.html">
+        <div class="card-art art-ivory"><span class="num">17</span><span class="mat">B2B Ivory &amp; Ép Kim</span></div>
+        <div class="card-body">
+          <h3>Tết Doanh Nghiệp • Thiệp Tri Ân White-Label</h3>
+          <p>Thiệp Tết 3D dành cho công ty gửi đối tác: tùy chỉnh tên thương hiệu, thông điệp CEO, đổi 3 bảng màu nhận diện &amp; xuất link chia sẻ.</p>
+          <div class="features"><span>Tùy biến thương hiệu</span><span>3 bảng màu B2B</span><span>Tạo link đối tác</span></div>
+          <span class="launch">Tùy Chỉnh Thiệp DN →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./studio/18-hamper.html">
-        <div class="card-top"><span class="num" style="background:#a82820;">18</span><span class="mat">Hộp Quà Lụa Đỏ QR</span></div>
-        <h3>Tết F&amp;B • Hộp Quà Tết Biết Nói 3D</h3>
-        <p>Quét QR trong hộp quà mở 4 đặc sản vùng miền (Trà Shan Tuyết, Cà Phê Cầu Đất, Mứt Gừng Huế, Hạt Điều Bình Phước) &amp; lời nhắn người tặng.</p>
-        <div class="features"><span>4 đặc sản Việt</span><span>Lời nhắn cá nhân</span><span>Đóng/mở hộp 3D</span></div>
-        <span class="launch">Mở Hộp Quà Tết →</span>
+      <a class="card" data-cat="tet b2b" href="./studio/18-hamper.html">
+        <div class="card-art art-tet"><span class="num">18</span><span class="mat">Hộp Quà Lụa Đỏ QR</span></div>
+        <div class="card-body">
+          <h3>Tết F&amp;B • Hộp Quà Tết Biết Nói 3D</h3>
+          <p>Quét QR trong hộp quà mở 4 đặc sản vùng miền (Trà Shan Tuyết, Cà Phê Cầu Đất, Mứt Gừng Huế, Hạt Điều Bình Phước) &amp; lời nhắn người tặng.</p>
+          <div class="features"><span>4 đặc sản Việt</span><span>Lời nhắn cá nhân</span><span>Đóng/mở hộp 3D</span></div>
+          <span class="launch">Mở Hộp Quà Tết →</span>
+        </div>
       </a>
 
-      <a class="card featured" href="./studio/19-banhchung.html">
-        <div class="card-top"><span class="num" style="background:#3f7c3b;">19</span><span class="mat">Mini-Game Vải Nỉ</span></div>
-        <h3>Tết Game • Gói Bánh Chưng &amp; Săn Voucher</h3>
-        <p>Mini-game chọn 5 nguyên liệu đúng thứ tự (Lá dong → Gạo nếp → Đậu xanh → Thịt ba chỉ → Buộc lạt) bên nồi bánh bốc khói nhận mã TET2027.</p>
-        <div class="features"><span>5 bước gói bánh 3D</span><span>Nồi luộc bốc khói</span><span>Voucher TET2027</span></div>
-        <span class="launch">Chơi Gói Bánh Chưng →</span>
+      <a class="card" data-cat="tet" href="./studio/19-banhchung.html">
+        <div class="card-art art-felt"><span class="num">19</span><span class="mat">Mini-Game Vải Nỉ</span></div>
+        <div class="card-body">
+          <h3>Tết Game • Gói Bánh Chưng &amp; Săn Voucher</h3>
+          <p>Mini-game chọn 5 nguyên liệu đúng thứ tự (Lá dong → Gạo nếp → Đậu xanh → Thịt ba chỉ → Buộc lạt) bên nồi bánh bốc khói nhận mã TET2027.</p>
+          <div class="features"><span>5 bước gói bánh 3D</span><span>Nồi luộc bốc khói</span><span>Voucher TET2027</span></div>
+          <span class="launch">Chơi Gói Bánh Chưng →</span>
+        </div>
       </a>
     </section>
 
-    <div class="sec-head">
+    <!-- SECTION 3: 13 ỨNG DỤNG ĐA LĨNH VỰC -->
+    <div class="sec-head" data-sec="multi">
       <h2>13 Ứng Dụng 3D Thủ Công Đa Lĩnh Vực</h2>
       <span>F&amp;B • BĐS • STEM • Quà Tặng • Thời Trang • ESG • Lo-Fi • Cưới • Portfolio • Lễ Hội • Lắp Ráp • Ngoại Ngữ • Gia Phả</span>
     </div>
     <section class="grid">
-      <a class="card" href="./studio/1-coffee.html">
-        <div class="card-top"><span class="num" style="background:#8a4f2b;">01</span><span class="mat">Bao Bố & Giấy Kraft</span></div>
-        <h3>F&B • Hành Trình Cà Phê Tây Nguyên</h3>
-        <p>Trải nghiệm QR trên ly cà phê: đồi bazan Cầu Đất, giàn phơi nắng, lò rang mộc bốc khói đến ly phin 3D kèm mã ưu đãi.</p>
-        <div class="features"><span>4 chặng kể chuyện</span><span>Khói rang 3D</span><span>Voucher QR</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="b2b" href="./studio/1-coffee.html">
+        <div class="card-art art-kraft"><span class="num">01</span><span class="mat">Bao Bố &amp; Giấy Kraft</span></div>
+        <div class="card-body">
+          <h3>F&amp;B • Hành Trình Cà Phê Tây Nguyên</h3>
+          <p>Trải nghiệm QR trên ly cà phê: đồi bazan Cầu Đất, giàn phơi nắng, lò rang mộc bốc khói đến ly phin 3D kèm mã ưu đãi.</p>
+          <div class="features"><span>4 chặng kể chuyện</span><span>Khói rang 3D</span><span>Voucher QR</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/2-realestate.html">
-        <div class="card-top"><span class="num" style="background:#2e6775;">02</span><span class="mat">Giấy Ivory & Gỗ Balsa</span></div>
-        <h3>Bất Động Sản • Sa Bàn Kiến Trúc Giấy</h3>
-        <p>Sa bàn dự án ven vịnh: kéo thanh mặt trời từ 06:00–20:00 xem bóng đổ thật, đèn biệt thự tự sáng lúc đêm & gấp/mở 4 phân khu.</p>
-        <div class="features"><span>Kéo góc nắng thật</span><span>Đèn đêm tự sáng</span><span>Gấp 4 phân khu</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="b2b" href="./studio/2-realestate.html">
+        <div class="card-art art-ivory"><span class="num">02</span><span class="mat">Giấy Ivory &amp; Gỗ Balsa</span></div>
+        <div class="card-body">
+          <h3>Bất Động Sản • Sa Bàn Kiến Trúc Giấy</h3>
+          <p>Sa bàn dự án ven vịnh: kéo thanh mặt trời từ 06:00–20:00 xem bóng đổ thật, đèn biệt thự tự sáng lúc đêm &amp; gấp/mở 4 phân khu.</p>
+          <div class="features"><span>Kéo góc nắng thật</span><span>Đèn đêm tự sáng</span><span>Gấp 4 phân khu</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/3-stem.html">
-        <div class="card-top"><span class="num" style="background:#4b7f49;">03</span><span class="mat">Vải Nỉ Thủ Công</span></div>
-        <h3>STEM • Mô Phỏng Biến Đổi Khí Hậu</h3>
-        <p>Kéo thanh tăng nhiệt độ (+0°C → +4°C) xem băng tan trên đỉnh núi, nước biển dâng ngập đồng bằng & trồng rừng ngập mặn chắn sóng.</p>
-        <div class="features"><span>Băng tan 3D</span><span>Nước biển dâng</span><span>Rừng chắn sóng</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/3-stem.html">
+        <div class="card-art art-felt"><span class="num">03</span><span class="mat">Vải Nỉ Thủ Công</span></div>
+        <div class="card-body">
+          <h3>STEM • Mô Phỏng Biến Đổi Khí Hậu</h3>
+          <p>Kéo thanh tăng nhiệt độ (+0°C → +4°C) xem băng tan trên đỉnh núi, nước biển dâng ngập đồng bằng &amp; trồng rừng ngập mặn chắn sóng.</p>
+          <div class="features"><span>Băng tan 3D</span><span>Nước biển dâng</span><span>Rừng chắn sóng</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/4-card.html">
-        <div class="card-top"><span class="num" style="background:#b83227;">04</span><span class="mat">Lụa Đỏ & Ép Kim</span></div>
-        <h3>Quà Tặng • Thiệp Pop-Up 3D Cá Nhân Hóa</h3>
-        <p>Đổi nhanh 3 chủ đề Tết, Trung Thu, Sinh Nhật; nhập tên người nhận & lời chúc trực tiếp, bắn pháo hoa giấy và tạo link gửi tặng.</p>
-        <div class="features"><span>3 chủ đề lễ hội</span><span>Pháo hoa giấy</span><span>Link chia sẻ URL</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/4-card.html">
+        <div class="card-art art-tet"><span class="num">04</span><span class="mat">Lụa Đỏ &amp; Ép Kim</span></div>
+        <div class="card-body">
+          <h3>Quà Tặng • Thiệp Pop-Up 3D Cá Nhân Hóa</h3>
+          <p>Đổi nhanh 3 chủ đề Tết, Trung Thu, Sinh Nhật; nhập tên người nhận &amp; lời chúc trực tiếp, bắn pháo hoa giấy và tạo link gửi tặng.</p>
+          <div class="features"><span>3 chủ đề lễ hội</span><span>Pháo hoa giấy</span><span>Link chia sẻ URL</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/5-craft.html">
-        <div class="card-top"><span class="num" style="background:#244b5e;">05</span><span class="mat">Lụa Tơ Tằm & Thổ Cẩm</span></div>
-        <h3>Thời Trang Thủ Công • Tách Lớp 3D</h3>
-        <p>Thanh Exploded View tách rời 5 lớp thủ công của tác phẩm Áo Dài thổ cẩm (lót lụa, vải chàm, khâu đắp, cổ chỉ vàng) + 3 phối màu.</p>
-        <div class="features"><span>Exploded View 3D</span><span>3 phối màu vải</span><span>Đặt may</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="b2b" href="./studio/5-craft.html">
+        <div class="card-art art-brocade"><span class="num">05</span><span class="mat">Lụa Tơ Tằm &amp; Thổ Cẩm</span></div>
+        <div class="card-body">
+          <h3>Thời Trang Thủ Công • Tách Lớp 3D</h3>
+          <p>Thanh Exploded View tách rời 5 lớp thủ công của tác phẩm Áo Dài thổ cẩm (lót lụa, vải chàm, khâu đắp, cổ chỉ vàng) + 3 phối màu.</p>
+          <div class="features"><span>Exploded View 3D</span><span>3 phối màu vải</span><span>Đặt may</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/6-esg.html">
-        <div class="card-top"><span class="num" style="background:#25614a;">06</span><span class="mat">Giấy Mỹ Thuật Ivory</span></div>
-        <h3>Doanh Nghiệp • Báo Cáo ESG 3D</h3>
-        <p>Chọn năm 2023–2026 để thấy cột tăng trưởng 3D vươn cao, tua-bin điện gió quay nhanh hơn và cánh rừng tái sinh bật mọc.</p>
-        <div class="features"><span>Biểu đồ 3D theo năm</span><span>Tua-bin quay</span><span>Rừng mọc pop-up</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="b2b" href="./studio/6-esg.html">
+        <div class="card-art art-ivory"><span class="num">06</span><span class="mat">Giấy Mỹ Thuật Ivory</span></div>
+        <div class="card-body">
+          <h3>Doanh Nghiệp • Báo Cáo ESG 3D</h3>
+          <p>Chọn năm 2023–2026 để thấy cột tăng trưởng 3D vươn cao, tua-bin điện gió quay nhanh hơn và cánh rừng tái sinh bật mọc.</p>
+          <div class="features"><span>Biểu đồ 3D theo năm</span><span>Tua-bin quay</span><span>Rừng mọc pop-up</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/7-pomodoro.html">
-        <div class="card-top"><span class="num" style="background:#b86b2d;">07</span><span class="mat">Vải Nỉ &amp; Đèn Ấm</span></div>
-        <h3>Lo-Fi Focus • Thị Trấn Pomodoro 3D</h3>
-        <p>Mỗi phiên tập trung hoàn thành bật dựng thêm công trình mới cho thị trấn; kèm bộ trộn âm thanh Lo-Fi Web Audio và 4 kiểu thời tiết.</p>
-        <div class="features"><span>12 công trình mở khóa</span><span>Lo-Fi Mixer</span><span>Đêm đom đóm</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/7-pomodoro.html">
+        <div class="card-art art-felt"><span class="num">07</span><span class="mat">Vải Nỉ &amp; Đèn Ấm</span></div>
+        <div class="card-body">
+          <h3>Lo-Fi Focus • Thị Trấn Pomodoro 3D</h3>
+          <p>Mỗi phiên tập trung hoàn thành bật dựng thêm công trình mới cho thị trấn; kèm bộ trộn âm thanh Lo-Fi Web Audio và 4 kiểu thời tiết.</p>
+          <div class="features"><span>12 công trình mở khóa</span><span>Lo-Fi Mixer</span><span>Đêm đom đóm</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/8-wedding.html">
-        <div class="card-top"><span class="num" style="background:#b55b65;">08</span><span class="mat">Giấy Ép Kim &amp; Lụa Trắng</span></div>
-        <h3>Sự Kiện • Thiệp Cưới 3D Pop-Up</h3>
-        <p>Cổng hoa cưới &amp; đôi uyên ương bật nổi 3D, tùy chỉnh tên cô dâu chú rể, xác nhận tham dự (RSVP), tung hoa giấy &amp; mở hộp mừng cưới QR.</p>
-        <div class="features"><span>RSVP trực tiếp</span><span>QR mừng cưới</span><span>Tung hoa 3D</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/8-wedding.html">
+        <div class="card-art art-tet"><span class="num">08</span><span class="mat">Giấy Ép Kim &amp; Lụa Trắng</span></div>
+        <div class="card-body">
+          <h3>Sự Kiện • Thiệp Cưới 3D Pop-Up</h3>
+          <p>Cổng hoa cưới &amp; đôi uyên ương bật nổi 3D, đếm ngược trực tiếp ngày cưới, xác nhận tham dự (RSVP), tung hoa giấy &amp; hộp mừng cưới QR.</p>
+          <div class="features"><span>RSVP trực tiếp</span><span>QR mừng cưới</span><span>Đếm ngược live</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/9-portfolio.html">
-        <div class="card-top"><span class="num" style="background:#32525e;">09</span><span class="mat">Bàn Giấy Bìa &amp; Balsa</span></div>
-        <h3>Cá Nhân • Portfolio &amp; CV Bàn Làm Việc 3D</h3>
-        <p>Thay vì PDF nhàm chán, khách hàng xoay bàn làm việc 3D thu nhỏ và chọn Laptop, Sổ phác thảo, Mô hình hay Cúp để xem dự án tiêu biểu.</p>
-        <div class="features"><span>4 vật thể dự án</span><span>Camera lướt cận cảnh</span><span>Nút liên hệ</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="b2b" href="./studio/9-portfolio.html">
+        <div class="card-art art-brocade"><span class="num">09</span><span class="mat">Bàn Giấy Bìa &amp; Balsa</span></div>
+        <div class="card-body">
+          <h3>Cá Nhân • Portfolio &amp; CV Bàn Làm Việc 3D</h3>
+          <p>Thay vì PDF nhàm chán, khách hàng xoay bàn làm việc 3D thu nhỏ và chọn Laptop, Sổ phác thảo, Mô hình hay Cúp để xem dự án tiêu biểu.</p>
+          <div class="features"><span>4 vật thể dự án</span><span>Camera lướt cận cảnh</span><span>Nút liên hệ</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/10-festival.html">
-        <div class="card-top"><span class="num" style="background:#d94d3d;">10</span><span class="mat">Giấy Màu Thủ Công</span></div>
-        <h3>Sự Kiện • Bản Đồ Lễ Hội 3D (QR Map)</h3>
-        <p>Bản đồ lễ hội với sân khấu chính, phố ẩm thực, hội chợ sách, vòng quay đu quay 3D tự xoay &amp; đổi 3 khung giờ (chiều → đêm nhạc).</p>
-        <div class="features"><span>Đu quay 3D xoay</span><span>3 khung giờ diễn</span><span>Đèn đêm nhạc</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="b2b" href="./studio/10-festival.html">
+        <div class="card-art art-felt"><span class="num">10</span><span class="mat">Giấy Màu Thủ Công</span></div>
+        <div class="card-body">
+          <h3>Sự Kiện • Bản Đồ Lễ Hội 3D (QR Map)</h3>
+          <p>Bản đồ lễ hội với sân khấu chính, phố ẩm thực, hội chợ sách, vòng quay đu quay 3D tự xoay &amp; đổi 3 khung giờ (chiều → đêm nhạc).</p>
+          <div class="features"><span>Đu quay 3D xoay</span><span>3 khung giờ diễn</span><span>Đèn đêm nhạc</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/11-manual.html">
-        <div class="card-top"><span class="num" style="background:#5d7382;">11</span><span class="mat">Giấy Kỹ Thuật &amp; Gỗ Ép</span></div>
-        <h3>Nội Thất • Hướng Dẫn Lắp Ráp 3D</h3>
-        <p>Hướng dẫn lắp chiếc ghế gỗ thủ công qua 5 bước trực quan trên lưới blueprint — từng bộ phận bay vào khớp + thanh tách rời kiểm tra.</p>
-        <div class="features"><span>5 bước lắp ráp</span><span>Tách khớp 0–100%</span><span>Xoay 360°</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/11-manual.html">
+        <div class="card-art art-ivory"><span class="num">11</span><span class="mat">Giấy Kỹ Thuật &amp; Gỗ Ép</span></div>
+        <div class="card-body">
+          <h3>Nội Thất • Hướng Dẫn Lắp Ráp 3D</h3>
+          <p>Hướng dẫn lắp chiếc ghế gỗ thủ công qua 5 bước trực quan trên lưới blueprint — từng bộ phận bay vào khớp + thanh tách rời kiểm tra.</p>
+          <div class="features"><span>5 bước lắp ráp</span><span>Tách khớp 0–100%</span><span>Xoay 360°</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/12-language.html">
-        <div class="card-top"><span class="num" style="background:#d67c63;">12</span><span class="mat">Vải Nỉ &amp; Âm Thanh</span></div>
-        <h3>Giáo Dục • Học Ngoại Ngữ Theo Bối Cảnh 3D</h3>
-        <p>Căn phòng vải nỉ 3D với 5 đồ vật tương tác: chọn tiếng Anh, Nhật hoặc Hàn để nghe phát âm giọng đọc chuẩn kèm câu giao tiếp.</p>
-        <div class="features"><span>Anh / Nhật / Hàn</span><span>Giọng đọc TTS</span><span>Đồ vật bật nảy</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/12-language.html">
+        <div class="card-art art-felt"><span class="num">12</span><span class="mat">Vải Nỉ &amp; Âm Thanh</span></div>
+        <div class="card-body">
+          <h3>Giáo Dục • Học Ngoại Ngữ Theo Bối Cảnh 3D</h3>
+          <p>Căn phòng vải nỉ 3D với 5 đồ vật tương tác: chọn tiếng Anh, Nhật hoặc Hàn để nghe phát âm giọng đọc chuẩn kèm câu giao tiếp.</p>
+          <div class="features"><span>Anh / Nhật / Hàn</span><span>Giọng đọc TTS</span><span>Đồ vật bật nảy</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
 
-      <a class="card" href="./studio/13-family.html">
-        <div class="card-top"><span class="num" style="background:#755338;">13</span><span class="mat">Vải Lanh &amp; Album Cổ</span></div>
-        <h3>Gia Đình • Cây Gia Phả &amp; Sách Kỷ Niệm 3D</h3>
-        <p>Cuốn album mở 3D với Cây Gia Phả thêu chỉ vàng, 4 khung ảnh sepia đánh dấu các cột mốc gia đình &amp; cho phép ghi thêm kỷ niệm mới.</p>
-        <div class="features"><span>Cây gia phả 3 đời</span><span>4 khung ảnh cổ</span><span>Thêm kỷ niệm mới</span></div>
-        <span class="launch">Mở trải nghiệm 3D →</span>
+      <a class="card" data-cat="life" href="./studio/13-family.html">
+        <div class="card-art art-sepia"><span class="num">13</span><span class="mat">Vải Lanh &amp; Album Cổ</span></div>
+        <div class="card-body">
+          <h3>Gia Đình • Cây Gia Phả &amp; Sách Kỷ Niệm 3D</h3>
+          <p>Cuốn album mở 3D với Cây Gia Phả thêu chỉ vàng, 4 khung ảnh sepia đánh dấu các cột mốc gia đình &amp; cho phép ghi thêm kỷ niệm mới.</p>
+          <div class="features"><span>Cây gia phả 3 đời</span><span>4 khung ảnh cổ</span><span>Thêm kỷ niệm mới</span></div>
+          <span class="launch">Mở trải nghiệm 3D →</span>
+        </div>
       </a>
     </section>
 
     <footer>
-      Xây dựng dựa trên kiến trúc 3D Pop-Up từ <code>xikhar/papercraft</code> • Chạy 100% tĩnh trên GitHub Pages & trình duyệt hiện đại.
+      <strong>Vietnam 3D Craft Studio</strong> • Xây dựng dựa trên kiến trúc 3D Pop-Up từ <code>xikhar/papercraft</code> • Chạy 100% tĩnh trên GitHub Pages &amp; mọi trình duyệt hiện đại.
     </footer>
   </div>
+
+  <script type="module">
+    import { mountHeroStage } from './hero-stage.js';
+    mountHeroStage(document.getElementById('heroCanvas'));
+
+    const cards = [...document.querySelectorAll('.card[data-cat]')];
+    const grids = [...document.querySelectorAll('.grid')];
+    const pills = [...document.querySelectorAll('.f-pill')];
+    const status = document.getElementById('filterStatus');
+
+    pills.forEach((p) => p.addEventListener('click', () => {
+      const f = p.dataset.filter;
+      pills.forEach((x) => x.classList.toggle('active', x === p));
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = f === 'all' || c.dataset.cat.split(' ').includes(f);
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) shown++;
+      });
+      grids.forEach((g) => {
+        const hasVisible = [...g.querySelectorAll('.card')].some((c) => !c.classList.contains('is-hidden'));
+        const head = g.previousElementSibling;
+        if (head && head.classList.contains('sec-head')) head.style.display = hasVisible ? 'flex' : 'none';
+        g.style.display = hasVisible ? 'grid' : 'none';
+      });
+      status.textContent = `Đang hiển thị ${shown} / 22 trải nghiệm 3D`;
+    }));
+  </script>
 </body>
 </html>

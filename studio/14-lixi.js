@@ -110,6 +110,7 @@ function pickEnvelope(idx) {
 
 const life = createLife({ scene: H.scene, camera: H.camera, heroHeight: 3.6, seed: 141, wind: [0.35, 0.15], box: { w: 36, d: 28, h: 12 } });
 life.fallers({ count: 22, colors: ['#ffd548', '#fff4c4', '#e34836'] });
+life.motes({ count: 20, color: '#ffe078' });
 
 H.onStep((t, dt) => {
   life.update(dt, H.target);
